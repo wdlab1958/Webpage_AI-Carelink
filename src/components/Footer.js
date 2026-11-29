@@ -72,7 +72,6 @@ export default function Footer() {
                 <li><AppLink to={APP_PATHS.work} className="text-gray-500 hover:text-gray-300 text-sm transition-colors">간병인·동행 매니저 앱</AppLink></li>
                 <li><AppLink to={APP_PATHS.institution} className="text-gray-500 hover:text-gray-300 text-sm transition-colors">요양병원·요양원 포털</AppLink></li>
                 <li><Link href="/institution-guide" className="text-gray-500 hover:text-gray-300 text-sm transition-colors">요양병원·요양원 안내</Link></li>
-                <li><AppLink to={APP_PATHS.shop} className="text-gray-500 hover:text-gray-300 text-sm transition-colors">케어 쇼핑몰</AppLink></li>
                 <li><AppLink to={APP_PATHS.login} className="text-gray-500 hover:text-gray-300 text-sm transition-colors">로그인</AppLink></li>
               </ul>
             </div>
@@ -118,7 +117,7 @@ export default function Footer() {
             <p>{COMPANY.address}</p>
             <p>대표전화 <a href={`tel:${COMPANY.phone.replace(/[^0-9+]/g, '')}`} className="hover:text-gray-300">{COMPANY.phone}</a> ({COMPANY.supportHours}) · 팩스 {COMPANY.fax} · 이메일 <a href={`mailto:${COMPANY.email}`} className="hover:text-gray-300">{COMPANY.email}</a></p>
             <p>개인정보보호책임자 {COMPANY.cpo} · {COMPANY.locationBizLabel} {COMPANY.locationBizNumber} · 유료직업소개사업 등록번호 {COMPANY.jobPlacementNumber}</p>
-            <p className="text-gray-600">회사는 간병·병원동행 서비스의 통신판매중개자로서 거래 당사자가 아니며, 케어 쇼핑몰 직접 판매 상품에 대해서는 통신판매업자입니다.</p>
+            <p className="text-gray-600">회사는 간병·병원동행 서비스의 통신판매중개자로서 거래 당사자가 아니며, 유료 멤버십에 대해서는 통신판매업자입니다.</p>
           </div>
           <p className="text-xs text-gray-600 whitespace-nowrap">
             © {currentYear} {COMPANY.name}. All rights reserved.

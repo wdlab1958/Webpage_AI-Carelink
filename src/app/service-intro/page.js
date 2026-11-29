@@ -16,6 +16,18 @@ import { APP_PATHS } from '@/lib/hosts';
    Data
    ═══════════════════════════════════════════════════════════════════════════ */
 
+// 요금·제공기간 — 앱 /pricing(AiCarelink frontend/src/app/pricing/page.tsx)과 같은 값. 출처: 이용약관 제11조, backend membership.py
+const pricingCare = [
+  ['간병 서비스 (병원 간병 · 집으로 방문)', '보호자가 선택한 간병비(일당 × 일수 또는 시급 × 시간) + 플랫폼 이용료', '요청서에 정한 시작일부터 종료일까지'],
+  ['병원동행', '보호자가 선택한 동행비 + 플랫폼 이용료', '예약한 날 하루(1회)'],
+  ['플랫폼 이용료', '간병비·동행비의 10% (부가가치세 별도)', '위 서비스와 같음'],
+];
+const pricingMembership = [
+  ['Standard', '무료', '기본 간병인 매칭, 돌봄 기록 조회, 기본 고객 지원'],
+  ['Pro', '월 29,000원', 'AI 우선 매칭, 긴급 요청 우선 처리, 가족 공유 2인'],
+  ['Premium', '월 59,000원', '전용 케어 매니저, 긴급 요청 최우선 처리, 가족 공유 5인'],
+];
+
 const personaDetails = [
   {
     id: 'patient',
@@ -248,6 +260,86 @@ export default function ServiceIntro() {
               </div>
             </motion.div>
           </div>
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════════════════════════
+         PRICING — 요금·제공기간 (2026-11-29 PG 계약심사 보완, 앱 /pricing 과 같은 내용)
+         ═══════════════════════════════════════════════════════════ */}
+      <section className="section" id="pricing">
+        <div className="container">
+          <div className="section-header">
+            <div className="section-label">요금 안내</div>
+            <h2>요금과 서비스 제공기간</h2>
+            <p>회원 가입과 요청서 등록은 무료입니다. 결제는 간병인을 선택한 뒤에 이루어집니다.</p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div className="glass-card p-6 rounded-2xl border border-white/10">
+              <h3 className="text-xl font-bold mb-4">간병 서비스 · 병원동행</h3>
+              <div className="overflow-x-auto">
+                <table className="w-full text-sm text-left">
+                  <thead>
+                    <tr className="text-gray-300 border-b border-white/10">
+                      <th className="py-2 pr-3 font-semibold">항목</th>
+                      <th className="py-2 pr-3 font-semibold">요금</th>
+                      <th className="py-2 font-semibold">제공기간</th>
+                    </tr>
+                  </thead>
+                  <tbody className="text-gray-400">
+                    {pricingCare.map((r) => (
+                      <tr key={r[0]} className="border-b border-white/5 align-top">
+                        <td className="py-2 pr-3 text-white">{r[0]}</td>
+                        <td className="py-2 pr-3">{r[1]}</td>
+                        <td className="py-2">{r[2]}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <ul className="mt-4 space-y-1.5 text-sm text-gray-400 list-disc pl-5">
+                <li>간병비는 보호자가 요청서에 적은 희망 금액과 간병인이 제안한 금액 가운데 보호자가 선택한 금액입니다.</li>
+                <li>플랫폼 이용료는 보호자가 부담하며, 간병인에게는 소개 요금을 받지 않습니다.</li>
+                <li>결제 금액은 서비스가 끝날 때까지 보관되고, 완료가 확인되면(또는 종료 후 72시간 동안 이의가 없으면) 간병인에게 지급됩니다.</li>
+                <li>취소 수수료(위약금)는 없습니다.</li>
+              </ul>
+            </div>
+
+            <div className="glass-card p-6 rounded-2xl border border-white/10">
+              <h3 className="text-xl font-bold mb-4">멤버십 (보호자 월정액)</h3>
+              <div className="overflow-x-auto">
+                <table className="w-full text-sm text-left">
+                  <thead>
+                    <tr className="text-gray-300 border-b border-white/10">
+                      <th className="py-2 pr-3 font-semibold">등급</th>
+                      <th className="py-2 pr-3 font-semibold">월 요금 (부가가치세 포함)</th>
+                      <th className="py-2 font-semibold">주요 혜택</th>
+                    </tr>
+                  </thead>
+                  <tbody className="text-gray-400">
+                    {pricingMembership.map((r) => (
+                      <tr key={r[0]} className="border-b border-white/5 align-top">
+                        <td className="py-2 pr-3 text-white">{r[0]}</td>
+                        <td className="py-2 pr-3">{r[1]}</td>
+                        <td className="py-2">{r[2]}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <ul className="mt-4 space-y-1.5 text-sm text-gray-400 list-disc pl-5">
+                <li>제공기간은 결제일부터 1개월이며, 해지하지 않으면 매월 같은 날 자동으로 결제·갱신됩니다.</li>
+                <li>언제든 해지할 수 있습니다. 결제 후 7일 이내이고 혜택을 쓰지 않았다면 전액, 그 밖에는 남은 기간을 일할 계산하여 환불합니다.</li>
+                <li>멤버십에 가입하지 않아도 간병 서비스와 병원동행을 이용할 수 있습니다.</li>
+              </ul>
+            </div>
+          </div>
+
+          <p className="text-center text-sm text-gray-500 mt-8">
+            결제는 결제대행사(토스페이먼츠) 결제창에서 신용·체크카드, 계좌이체, 간편결제로 합니다. 취소·환불 기준은{' '}
+            <AppLink to="/refund-policy" className="text-purple-400 hover:text-purple-300 underline underline-offset-2">환불·취소 정책</AppLink>
+            을 따릅니다.
+          </p>
         </div>
       </section>
 

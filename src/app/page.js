@@ -52,7 +52,7 @@ const features = [
   { icon: <Bell className="text-amber-400 w-6 h-6" />, title: '연결되면 바로 문자', desc: '지원자 도착 · 연결 완료 · 간병 시작·종료를 카카오 알림톡·문자로 알려 드립니다.' },
   { icon: <FileCheck className="text-teal-400 w-6 h-6" />, title: '보험 청구 서류', desc: '간병이 끝나면 간병인 확인서 · 간병 사실 확인서 · 영수증을 앱에서 받습니다.' },
   { icon: <Stethoscope className="text-blue-400 w-6 h-6" />, title: '병원 동행', desc: '외래 진료 동행 요청 · 배정 · 기록. 거동이 불편한 어르신의 통원을 함께합니다.' },
-  { icon: <Lock className="text-purple-400 w-6 h-6" />, title: '안전결제 · 개인정보 보호', desc: '결제대행사(토스페이먼츠)가 결제 대금을 보관하고, 간병이 진행된 만큼 24시간 단위로 간병인에게 지급. 건강정보 암호화 · 별도 동의.' },
+  { icon: <Lock className="text-purple-400 w-6 h-6" />, title: '안전결제 · 개인정보 보호', desc: '결제대행사(토스페이먼츠)가 결제 대금을 보관하고, 간병이 끝나고 완료가 확인되면 간병인에게 지급. 건강정보 암호화 · 별도 동의.' },
 ];
 
 export default function Home() {

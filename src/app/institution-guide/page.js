@@ -105,7 +105,6 @@ const personas = [
 const domains = [
   { icon: Settings, title: '플랫폼 관리자', desc: '회원·기관 승인, 정산·감사 로그, 운영 모니터링', color: 'text-purple-400', to: APP_PATHS.admin },
   { icon: Building2, title: '요양병원', desc: '병동 간병 관제, EMR·FHIR 연동, 청구 증빙', color: 'text-blue-400', to: APP_PATHS.hospital },
-  { icon: ShoppingBag, title: '쇼핑몰', desc: '간병·요양 용품 카탈로그, 주문·배송·정산', color: 'text-amber-400', to: APP_PATHS.shop },
   { icon: HandHeart, title: '간병인', desc: '매칭 수락, 근무 기록, 급여·경력 관리', color: 'text-emerald-400', to: APP_PATHS.caregiver },
   { icon: Users, title: '환자 · 보호자', desc: '간병인 찾기, 케어 리포트, 병원동행 예약', color: 'text-rose-400', to: APP_PATHS.patient },
 ];
@@ -322,7 +321,7 @@ export default function InstitutionGuide() {
           </div>
 
           <motion.p initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} className="text-center text-sm text-gray-600 mt-10">
-            쇼핑몰 관리자 · 플랫폼 관리자는{' '}
+            플랫폼 관리자는{' '}
             <AppLink to={APP_PATHS.admin} className="text-purple-400 hover:text-purple-300 underline underline-offset-2">전용 관리자 포털</AppLink>
             에서 접속하실 수 있습니다.
           </motion.p>

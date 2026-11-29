@@ -17,7 +17,7 @@ export default function AiMatching() {
     const CAREGIVER_STEPS = [
         { id: 1, title: "프로필 등록", desc: "경력과 근무 가능 지역을 설정합니다.", icon: FileText, color: "bg-green-500" },
         { id: 2, title: "매칭 수락", desc: "조건에 맞는 일감을 추천받고 선택합니다.", icon: CheckCircle, color: "bg-blue-500" },
-        { id: 3, title: "자동 정산", desc: "근무가 끝나면 다음 날 바로 입금됩니다.", icon: ShoppingBag, color: "bg-amber-500" },
+        { id: 3, title: "자동 정산", desc: "간병 완료가 확인되면 정산됩니다.", icon: ShoppingBag, color: "bg-amber-500" },
     ];
 
     return (
@@ -69,7 +69,7 @@ export default function AiMatching() {
                         {/* Nodes - Right (Platform, Hospital, Mall) */}
                         <Node position="right-top" icon={Settings} label="플랫폼 관리자" delay={0.6} color="slate" />
                         <Node position="right-middle" icon={Building2} label="병원 관리자" delay={0.4} color="slate" />
-                        <Node position="right-bottom" icon={ShoppingBag} label="쇼핑몰 관리자" delay={0.8} color="slate" />
+                        <Node position="right-bottom" icon={ShoppingBag} label="쇼핑몰 (준비 중)" delay={0.8} color="slate" />
 
                         {/* Connection Lines & Particles */}
                         <svg className="absolute inset-0 w-full h-full pointer-events-none z-10">
@@ -125,7 +125,7 @@ export default function AiMatching() {
                             color="blue"
                         />
                         <BenefitCard
-                            title="쇼핑몰 & 제휴사"
+                            title="쇼핑몰 & 제휴사 (준비 중)"
                             items={[
                                 "환자 상태 기반 타겟 마케팅 적중률 상승",
                                 "재구매 시점 자동 알림으로 매출 증대",
@@ -376,7 +376,7 @@ function SystemDiagram() {
             <Node2 pos={COORDS.caregiver} icon={Smartphone} label="간병인" sub="수락 및 케어" color="amber" />
             <Node2 pos={COORDS.hospital} icon={Building2} label="병원 관리자" sub="모니터링" color="blue" />
             <Node2 pos={COORDS.platform} icon={Monitor} label="플랫폼 Admin" sub="전체 관리" color="slate" />
-            <Node2 pos={COORDS.mall} icon={ShoppingBag} label="제휴 쇼핑몰" sub="용품 추천" color="emerald" size="small" />
+            <Node2 pos={COORDS.mall} icon={ShoppingBag} label="제휴 쇼핑몰" sub="준비 중" color="emerald" size="small" />
         </div>
     );
 }
