@@ -82,7 +82,7 @@ export default function Footer() {
               <ul className="space-y-2.5">
                 <li><Link href="/terms" className="text-gray-500 hover:text-gray-300 text-sm transition-colors">이용약관 (보호자·공통)</Link></li>
                 <li><Link href="/terms-caregiver" className="text-gray-500 hover:text-gray-300 text-sm transition-colors">간병인 이용약관</Link></li>
-                <li><Link href="/ecommerce-notice" className="text-gray-500 hover:text-gray-300 text-sm transition-colors">전자상거래 고지 (중개·청약철회·환불)</Link></li>
+                <li><Link href="/ecommerce-notice" className="text-gray-500 hover:text-gray-300 text-sm transition-colors">전자상거래 고지 (사업자·청약철회·환불)</Link></li>
                 <li><Link href="/location-service-notice" className="text-gray-500 hover:text-gray-300 text-sm transition-colors">위치기반서비스 이용자 고지</Link></li>
                 <li><AppLink to={APP_PATHS.locationTerms} className="text-gray-500 hover:text-gray-300 text-sm transition-colors">위치기반서비스 이용약관</AppLink></li>
                 <li><AppLink to={APP_PATHS.refundPolicy} className="text-gray-500 hover:text-gray-300 text-sm transition-colors">환불·취소 정책</AppLink></li>
@@ -117,7 +117,7 @@ export default function Footer() {
             <p>{COMPANY.address}</p>
             <p>대표전화 <a href={`tel:${COMPANY.phone.replace(/[^0-9+]/g, '')}`} className="hover:text-gray-300">{COMPANY.phone}</a> ({COMPANY.supportHours}) · 팩스 {COMPANY.fax} · 이메일 <a href={`mailto:${COMPANY.email}`} className="hover:text-gray-300">{COMPANY.email}</a></p>
             <p>개인정보보호책임자 {COMPANY.cpo} · {COMPANY.locationBizLabel} {COMPANY.locationBizNumber} · 유료직업소개사업 등록번호 {COMPANY.jobPlacementNumber}</p>
-            <p className="text-gray-600">회사는 간병·병원동행 서비스의 통신판매중개자로서 거래 당사자가 아니며, 유료 멤버십에 대해서는 통신판매업자입니다.</p>
+            <p className="text-gray-600">회사는 간병·병원동행 서비스와 유료 멤버십의 통신판매업자(계약 당사자)입니다. 간병인은 회사와 용역계약을 맺고 소속된 개인이며, 서비스 제공에 관한 책임은 회사에 있습니다.</p>
           </div>
           <p className="text-xs text-gray-600 whitespace-nowrap">
             © {currentYear} {COMPANY.name}. All rights reserved.

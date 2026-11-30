@@ -17,9 +17,9 @@ export default function EcommerceNoticePage() {
 
 function EcommerceNoticeDoc({ notice }) {
   return (
-    <LegalDocument icon={ShoppingBag} title="전자상거래 고지" subtitle={`통신판매중개 고지 · 청약철회 · 환불 · 사업자 표시 (전자상거래법) v${ECOMMERCE_META.version}`}
+    <LegalDocument icon={ShoppingBag} title="전자상거래 고지" subtitle={`통신판매업자 고지 · 청약철회 · 환불 · 사업자 표시 (전자상거래법) v${ECOMMERCE_META.version}`}
       notice={notice} meta={ECOMMERCE_META}
-      banner={{ tone: 'amber', title: '개정 고지 공고', body: `AI CareLink 는 간병·병원동행 서비스의 통신판매중개자이자 케어 쇼핑몰·멤버십의 통신판매업자입니다. ${announcementSentence('고지', '는')}` }}
+      banner={{ tone: 'amber', title: '개정 고지 공고', body: `AI CareLink 는 간병·병원동행 서비스와 멤버십의 통신판매업자(계약 당사자)입니다. ${announcementSentence('고지', '는')}` }}
       chapters={ECOMMERCE_CHAPTERS} history={ECOMMERCE_HISTORY} footerLine={COMPANY_LINE}
       related={[{ href: '/terms', label: '이용약관' }, { href: '/terms-caregiver', label: '간병인 이용약관' }, { href: '/privacy', label: '개인정보처리방침' }, { href: 'https://app.ai-carelink.co.kr/refund-policy', label: '환불·취소 정책 전문' }]} />
   );

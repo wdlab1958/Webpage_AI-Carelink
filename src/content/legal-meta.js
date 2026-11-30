@@ -1,7 +1,8 @@
 /**
  * 모든 법적 고지·지원 문서(7종) 공통 버전 메타데이터 — 법적고지 수정 지시서(2026-10-27) L-01.
  *  • 초기 버전 1.0 → 현행 개정 버전 1.1
- *  • 상태 announced · 공고일 2026-11-29(재공고, 최초 공고 2026-10-27) · 시행일 2027-01-01 (사전공지 33일 ≥ 불리·중요 변경 30일)
+ *  • 상태 announced · 공고일 2026-11-30(재공고 2회, 최초 공고 2026-10-27) · 시행일 2027-01-01 (사전공지 32일 ≥ 불리·중요 변경 30일)
+ *    재공고 사유(2026-11-30, PG 계약심사): 간병인 회원은 개인으로서 회사와 용역계약을 맺고 소속되어 수행, 간병계약 당사자·서비스 제공 책임은 회사(이용약관 제3조·간병인 약관 제3조·전자상거래 고지 제3조).
  *    재공고 사유(2026-11-29): 정산 시점을 '24시간 단위'에서 '완료 확인 또는 종료 후 72시간 경과'로 정정(이용약관 제12조·간병인 약관 제17조·전자상거래 고지 제5조), 케어 쇼핑몰 미운영 명시.
  *  • 날짜는 배너·부칙·개정 이력 문자열에 직접 쓰지 않고 반드시 이 파일의 값을 렌더링한다.
  *  • 공고 후 v1.1 본문을 바꾸면 재공고해야 한다. 시행일 2027-01-01 을 지키려면 재공고 기한은 2026-12-02(시행 30일 전).
@@ -13,16 +14,17 @@ export const LEGAL_INITIAL_VERSION = '1.0';
 export const LEGAL_CURRENT_VERSION = '1.1';
 /** draft(공고 전) | announced(공고 완료·시행 전) | effective(시행 중) — 시행 여부는 날짜로 판정하므로 소스에는 draft/announced 만 둔다 */
 export const LEGAL_STATUS_CODE = 'announced';
-export const LEGAL_ANNOUNCED_AT = '2026-11-29';
+export const LEGAL_ANNOUNCED_AT = '2026-11-30';
 export const LEGAL_EFFECTIVE_AT = '2027-01-01';
-export const LEGAL_ANNOUNCED_KO = '2026년 11월 29일';
+export const LEGAL_ANNOUNCED_KO = '2026년 11월 30일';
 export const LEGAL_EFFECTIVE_KO = '2027년 1월 1일';
 /** 시행일 30일 전 — 이 날 이후 v1.1 본문을 바꾸면 시행일을 미루거나 해당 조항을 v1.2 로 분리한다 */
 export const LEGAL_REANNOUNCE_DEADLINE = '2026-12-02';
 export const LEGAL_MIN_NOTICE_DAYS = 30;
 /** 공고 이력(재공고 시 앞에 추가) */
 export const LEGAL_ANNOUNCEMENTS = [
-  { announcedAt: LEGAL_ANNOUNCED_AT, effectiveAt: LEGAL_EFFECTIVE_AT, note: '재공고 — 정산 시점 정정(완료 확인 또는 종료 후 72시간 경과 시 정산), 케어 쇼핑몰 미운영 명시' },
+  { announcedAt: LEGAL_ANNOUNCED_AT, effectiveAt: LEGAL_EFFECTIVE_AT, note: '재공고 — 회사의 지위 변경: 간병인 회원은 회사와 용역계약을 맺고 소속된 개인, 간병계약 당사자와 서비스 제공 책임은 회사' },
+  { announcedAt: '2026-11-29', effectiveAt: LEGAL_EFFECTIVE_AT, note: '재공고 — 정산 시점 정정(완료 확인 또는 종료 후 72시간 경과 시 정산), 케어 쇼핑몰 미운영 명시' },
   { announcedAt: '2026-10-27', effectiveAt: LEGAL_EFFECTIVE_AT, note: '최초 공고' },
 ];
 /** 이용약관·개인정보처리방침(통합)의 현행 시행 버전 */
