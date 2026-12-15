@@ -16,16 +16,17 @@ import { APP_PATHS } from '@/lib/hosts';
    Data
    ═══════════════════════════════════════════════════════════════════════════ */
 
-// 요금·제공기간 — 앱 /pricing(AiCarelink frontend/src/app/pricing/page.tsx)과 같은 값. 출처: 이용약관 제11조, backend membership.py
-const pricingCare = [
-  ['간병 서비스 (병원 간병 · 집으로 방문)', '보호자가 선택한 간병비(일당 × 일수 또는 시급 × 시간) + 플랫폼 이용료', '요청서에 정한 시작일부터 종료일까지'],
-  ['병원동행', '보호자가 선택한 동행비 + 플랫폼 이용료', '예약한 날 하루(1회)'],
-  ['플랫폼 이용료', '간병비·동행비의 10% (부가가치세 별도)', '위 서비스와 같음'],
+// ADR-0001: 회사는 간병비·입원비·물품 대금을 받거나 보관하거나 지급하지 않는다. 회사가 받는 돈은 프리미엄 월정액뿐.
+// 월정액 등급·금액은 G3 확정 전이므로 이 페이지에 숫자를 쓰지 않고 앱 요금 안내(/pricing)로 보낸다. TODO(ADR-0001:G3)
+const freeItems = [
+  ['요양병원·요양원 정보', '시설 검색, 2027년 요양급여지원 시설 정보', '입원·입소 비용은 시설에 직접'],
+  ['간병인 찾기 · 병원동행', '요청서 등록, 지원자 비교, AI 추천, 연락처 연결', '간병비는 보호자와 간병인이 직접'],
+  ['요양용품 정보', '상품 정보 비교, 제휴 쇼핑몰 바로가기', '결제와 배송은 쇼핑몰에서 직접'],
 ];
-const pricingMembership = [
-  ['Standard', '무료', '기본 간병인 매칭, 돌봄 기록 조회, 기본 고객 지원'],
-  ['Pro', '월 29,000원', 'AI 우선 매칭, 긴급 요청 우선 처리, 가족 공유 2인'],
-  ['Premium', '월 59,000원', '전용 케어 매니저, 긴급 요청 최우선 처리, 가족 공유 5인'],
+const premiumBenefits = [
+  '요양급여지원 시설 상세 정보와 시설 비교',
+  '제휴 요양기관 · 제휴 쇼핑몰 할인 혜택(할인 코드)',
+  '그 밖의 등급별 혜택은 요금 안내에서 확인',
 ];
 
 const personaDetails = [
@@ -50,13 +51,13 @@ const personaDetails = [
     emoji: '🤲',
     title: '전문 간병인',
     question: '내 전문성에 맞는 환자와 연결되고 싶으신가요?',
-    intro: '희망 근무 조건을 등록하면 AI가 당신의 경력·전문 분야·위치에 꼭 맞는 환자를 추천합니다. 근로계약부터 급여 정산까지 한 번에.',
+    intro: '희망 근무 조건을 등록하면 AI가 당신의 경력·전문 분야·위치에 꼭 맞는 일감을 추천합니다. 간병비는 보호자에게 직접 받고, 소개 요금은 없습니다.',
     features: [
       { icon: <Sparkles size={20} />, title: '조건 기반 매칭', desc: '근무 가능 시간, 전문 케어 분야, 희망 지역을 설정하면 AI가 최적의 환자-간병인 조합을 제안합니다.' },
-      { icon: <FileCheck size={20} />, title: '전자 근로계약 · 4대 보험', desc: '종이 계약서 대신 전자 계약. 4대 보험 가입과 급여 명세서 발급이 자동으로 처리됩니다.' },
+      { icon: <Wallet size={20} />, title: '간병비는 직접', desc: '금액과 지급 방법은 보호자와 직접 정합니다. AI케어링크는 간병비에서 수수료를 떼지 않고, 소개 요금도 받지 않습니다.' },
       { icon: <BadgeCheck size={20} />, title: '경력 관리 · 평판', desc: '케어 이력이 자동 기록되고, 환자/보호자의 리뷰가 프로필에 반영되어 더 나은 매칭으로 이어집니다.' }
     ],
-    steps: ['프로필 · 경력 등록', '희망 근무 조건 설정', 'AI 매칭 제안 수락', '케어 수행 · 자동 정산'],
+    steps: ['프로필 · 경력 등록', '희망 근무 조건 설정', '일감 지원 · 보호자와 연결', '케어 수행 · 간병비는 직접'],
     color: 'emerald',
     cta: '간병인 등록하기',
     ctaTo: APP_PATHS.caregiverMobile
@@ -271,23 +272,23 @@ export default function ServiceIntro() {
           <div className="section-header">
             <div className="section-label">요금 안내</div>
             <h2>요금과 서비스 제공기간</h2>
-            <p>회원 가입과 요청서 등록은 무료입니다. 결제는 간병인을 선택한 뒤에 이루어집니다.</p>
+            <p>시설 찾기, 간병인 찾기, 요양용품 정보는 무료입니다. 돈을 내는 것은 원하시는 분만 가입하는 프리미엄 월정액 하나뿐입니다.</p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <div className="glass-card p-6 rounded-2xl border border-white/10">
-              <h3 className="text-xl font-bold mb-4">간병 서비스 · 병원동행</h3>
+              <h3 className="text-xl font-bold mb-4">무료로 이용하는 것</h3>
               <div className="overflow-x-auto">
                 <table className="w-full text-sm text-left">
                   <thead>
                     <tr className="text-gray-300 border-b border-white/10">
-                      <th className="py-2 pr-3 font-semibold">항목</th>
-                      <th className="py-2 pr-3 font-semibold">요금</th>
-                      <th className="py-2 font-semibold">제공기간</th>
+                      <th className="py-2 pr-3 font-semibold">서비스</th>
+                      <th className="py-2 pr-3 font-semibold">할 수 있는 것</th>
+                      <th className="py-2 font-semibold">돈은</th>
                     </tr>
                   </thead>
                   <tbody className="text-gray-400">
-                    {pricingCare.map((r) => (
+                    {freeItems.map((r) => (
                       <tr key={r[0]} className="border-b border-white/5 align-top">
                         <td className="py-2 pr-3 text-white">{r[0]}</td>
                         <td className="py-2 pr-3">{r[1]}</td>
@@ -298,45 +299,30 @@ export default function ServiceIntro() {
                 </table>
               </div>
               <ul className="mt-4 space-y-1.5 text-sm text-gray-400 list-disc pl-5">
-                <li>간병비는 보호자가 요청서에 적은 희망 금액과 간병인이 제안한 금액 가운데 보호자가 선택한 금액입니다.</li>
-                <li>플랫폼 이용료는 보호자가 부담하며, 간병인에게는 소개 요금을 받지 않습니다.</li>
-                <li>결제 금액은 서비스가 끝날 때까지 보관되고, 완료가 확인되면(또는 종료 후 72시간 동안 이의가 없으면) 간병인에게 지급됩니다.</li>
-                <li>취소 수수료(위약금)는 없습니다.</li>
+                <li>AI케어링크는 간병비·입원비·물품 대금을 받거나 보관하거나 대신 지급하지 않습니다.</li>
+                <li>공고의 희망 금액과 시세 안내는 참고 정보입니다. 금액과 지급 방법은 보호자와 간병인이 직접 정합니다.</li>
+                <li>간병인에게는 소개 요금을 받지 않습니다.</li>
               </ul>
             </div>
 
             <div className="glass-card p-6 rounded-2xl border border-white/10">
-              <h3 className="text-xl font-bold mb-4">멤버십 (보호자 월정액)</h3>
-              <div className="overflow-x-auto">
-                <table className="w-full text-sm text-left">
-                  <thead>
-                    <tr className="text-gray-300 border-b border-white/10">
-                      <th className="py-2 pr-3 font-semibold">등급</th>
-                      <th className="py-2 pr-3 font-semibold">월 요금 (부가가치세 포함)</th>
-                      <th className="py-2 font-semibold">주요 혜택</th>
-                    </tr>
-                  </thead>
-                  <tbody className="text-gray-400">
-                    {pricingMembership.map((r) => (
-                      <tr key={r[0]} className="border-b border-white/5 align-top">
-                        <td className="py-2 pr-3 text-white">{r[0]}</td>
-                        <td className="py-2 pr-3">{r[1]}</td>
-                        <td className="py-2">{r[2]}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+              <h3 className="text-xl font-bold mb-4">프리미엄 월정액 (보호자)</h3>
+              <ul className="space-y-2 text-sm text-gray-300">
+                {premiumBenefits.map((b) => (
+                  <li key={b} className="flex items-start gap-2"><CheckCircle size={16} className="text-teal-400 shrink-0 mt-0.5" /> {b}</li>
+                ))}
+              </ul>
               <ul className="mt-4 space-y-1.5 text-sm text-gray-400 list-disc pl-5">
+                <li>등급별 월 요금과 혜택은 <AppLink to={APP_PATHS.pricing} className="text-purple-400 hover:text-purple-300 underline underline-offset-2">요금 안내</AppLink>에서 확인하세요.</li>
                 <li>제공기간은 결제일부터 1개월이며, 해지하지 않으면 매월 같은 날 자동으로 결제·갱신됩니다.</li>
                 <li>언제든 해지할 수 있습니다. 결제 후 7일 이내이고 혜택을 쓰지 않았다면 전액, 그 밖에는 남은 기간을 일할 계산하여 환불합니다.</li>
-                <li>멤버십에 가입하지 않아도 간병 서비스와 병원동행을 이용할 수 있습니다.</li>
+                <li>월정액에 가입하지 않아도 시설 찾기, 간병인 찾기, 요양용품 정보를 이용할 수 있습니다.</li>
               </ul>
             </div>
           </div>
 
           <p className="text-center text-sm text-gray-500 mt-8">
-            결제는 결제대행사(토스페이먼츠) 결제창에서 신용·체크카드, 계좌이체, 간편결제로 합니다. 취소·환불 기준은{' '}
+            프리미엄 월정액은 결제대행사(토스페이먼츠)를 통한 신용·체크카드 정기결제로 냅니다. 해지·환불 기준은{' '}
             <AppLink to="/refund-policy" className="text-purple-400 hover:text-purple-300 underline underline-offset-2">환불·취소 정책</AppLink>
             을 따릅니다.
           </p>

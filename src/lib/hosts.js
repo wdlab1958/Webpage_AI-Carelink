@@ -98,6 +98,7 @@ export function appHref(path = '/', targets = getTargets()) {
 export const APP_PATHS = {
   locationTerms: '/location-terms',   // 위치기반서비스 이용약관 전문(앱, L-06/L-14)
   refundPolicy: '/refund-policy',     // 환불·취소 정책 전문(앱, L-10/L-14)
+  pricing: '/pricing',               // 요금 안내(앱) — ADR-0001: 무료 기능 / 프리미엄 월정액 / 해지·환불
   root: '/',                                   // 역할 우선 진입 화면 ("어떤 도움이 필요하세요?")
   login: '/?login=1',                          // 첫 화면의 로그인 열기
   // UX 개편(2026-10-14) 역할별 앱 — 보호자 / 간병인·동행매니저 / 기관

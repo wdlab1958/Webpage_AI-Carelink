@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 
 import CaregiverProfileCard from '@/components/CaregiverProfileCard';
+import InfoServices from '@/components/InfoServices';
 import AppLink from '@/components/AppLink';
 import { APP_PATHS } from '@/lib/hosts';
 
@@ -34,7 +35,7 @@ const entries = [
 const steps = [
   { n: 1, title: '요청서 올리기', desc: '어떤 도움이, 언제, 어디서 필요한지 3~4번만 고르면 끝. 입력보다 선택으로.' },
   { n: 2, title: '지원한 분 비교하기', desc: '지원한 간병인·동행 매니저의 경력·자격·후기·금액을 보고 "이 분께 부탁하기".' },
-  { n: 3, title: '연결 완료 · 진행 확인', desc: '연결되면 문자로 바로 알려 드리고, 간병 중·끝남까지 진행 상황을 한눈에.' },
+  { n: 3, title: '연결 완료 · 직접 약속', desc: '연결되면 서로 연락처를 알려 드립니다. 금액과 지급 방법은 간병인과 직접 정하고, 진행 상황은 앱에서 한눈에.' },
 ];
 
 const problems = [
@@ -42,17 +43,18 @@ const problems = [
   { icon: Wallet, label: '기존', text: '보험 청구에 필요한 서류를 따로 챙겨야 함', color: 'text-gray-500' },
   { icon: ShieldCheck, label: '기존', text: '간병인 자격 · 교육 · 경력 확인 어려움', color: 'text-gray-500' },
   { icon: Sparkles, label: 'AI케어링크', text: '요청서를 올리면 간병인이 먼저 지원 — 비교해서 고르기', color: 'text-teal-400' },
-  { icon: FileCheck, label: 'AI케어링크', text: '간병인 확인서 · 간병 사실 확인서 · 영수증을 앱에서 바로', color: 'text-teal-400' },
+  { icon: FileCheck, label: 'AI케어링크', text: '간병인 확인서 · 간병 사실 확인서를 앱에서 바로', color: 'text-teal-400' },
   { icon: BadgeCheck, label: 'AI케어링크', text: "제출 서류로 자격·교육 이수·경력을 확인한 분에게 '확인됨' 표시", color: 'text-teal-400', href: '/terms#article-10', hrefLabel: '확인 기준 보기' },
 ];
 
 const features = [
   { icon: <Users className="text-rose-400 w-6 h-6" />, title: '요청서로 간병인 찾기', desc: '병원 간병 · 병원 동행 · 집으로 방문 중 고르고, 날짜·시간대·돌봄 받으실 분 상태·희망 금액만 선택하면 요청서가 올라갑니다.' },
-  { icon: <HandHeart className="text-emerald-400 w-6 h-6" />, title: '간병인·동행 매니저 지원', desc: '내 지역 일감을 보고 "이 일 할게요" 한 번으로 지원. 오늘 할 일과 받을 돈을 큰 글씨로.' },
+  { icon: <HandHeart className="text-emerald-400 w-6 h-6" />, title: '간병인·동행 매니저 지원', desc: '내 지역 일감을 보고 "이 일 할게요" 한 번으로 지원. 오늘 할 일과 일정을 큰 글씨로. 간병비는 보호자에게 직접 받습니다.' },
   { icon: <Bell className="text-amber-400 w-6 h-6" />, title: '연결되면 바로 문자', desc: '지원자 도착 · 연결 완료 · 간병 시작·종료를 카카오 알림톡·문자로 알려 드립니다.' },
-  { icon: <FileCheck className="text-teal-400 w-6 h-6" />, title: '보험 청구 서류', desc: '간병이 끝나면 간병인 확인서 · 간병 사실 확인서 · 영수증을 앱에서 받습니다.' },
+  { icon: <FileCheck className="text-teal-400 w-6 h-6" />, title: '보험 청구 서류', desc: '간병이 끝나면 간병인 확인서 · 간병 사실 확인서를 앱에서 받습니다.' },
   { icon: <Stethoscope className="text-blue-400 w-6 h-6" />, title: '병원 동행', desc: '외래 진료 동행 요청 · 배정 · 기록. 거동이 불편한 어르신의 통원을 함께합니다.' },
-  { icon: <Lock className="text-purple-400 w-6 h-6" />, title: '안전결제 · 개인정보 보호', desc: '결제대행사(토스페이먼츠)가 결제 대금을 보관하고, 간병이 끝나고 완료가 확인되면 간병인에게 지급. 건강정보 암호화 · 별도 동의.' },
+  // ADR-0001: 회사는 간병비를 받거나 보관하지 않는다 — 대금 보관형 문구 대신 직접 지급 원칙 + 신원·자격 확인·신고 기능을 앞에 둔다.
+  { icon: <Lock className="text-purple-400 w-6 h-6" />, title: '간병비는 직접 · 개인정보 보호', desc: '간병비는 보호자와 간병인이 직접 정하고 주고받습니다. 대신 간병인 신원·자격 확인, 후기, 신고 기능으로 고르는 일을 돕습니다. 건강정보 암호화 · 별도 동의.' },
 ];
 
 export default function Home() {
@@ -101,6 +103,13 @@ export default function Home() {
               <AppLink to={APP_PATHS.login} className="text-sm text-gray-400 hover:text-white underline underline-offset-4">이미 가입하셨어요? 로그인</AppLink>
             </motion.div>
           </motion.div>
+        </div>
+      </section>
+
+      {/* ═══ 4가지 서비스 (ADR-0001) ═══ */}
+      <section className="section">
+        <div className="container">
+          <InfoServices intro="시설 찾기, 간병인 찾기, 요양용품 정보는 무료입니다. 더 자세한 시설 정보와 제휴 할인이 필요하면 프리미엄 월정액을 선택하세요." />
         </div>
       </section>
 

@@ -17,7 +17,7 @@ export default function AiMatching() {
     const CAREGIVER_STEPS = [
         { id: 1, title: "프로필 등록", desc: "경력과 근무 가능 지역을 설정합니다.", icon: FileText, color: "bg-green-500" },
         { id: 2, title: "매칭 수락", desc: "조건에 맞는 일감을 추천받고 선택합니다.", icon: CheckCircle, color: "bg-blue-500" },
-        { id: 3, title: "자동 정산", desc: "간병 완료가 확인되면 정산됩니다.", icon: ShoppingBag, color: "bg-amber-500" },
+        { id: 3, title: "간병비는 직접", desc: "보호자와 연결되면 금액과 지급 방법을 직접 정합니다. 소개 요금은 없습니다.", icon: ShoppingBag, color: "bg-amber-500" },
     ];
 
     return (
@@ -59,7 +59,7 @@ export default function AiMatching() {
                                 <span className="text-white font-bold text-lg">AI CareLink</span>
                                 <span className="text-purple-300 font-bold text-sm">지능형 코어</span>
                             </motion.div>
-                            <p className="mt-4 text-sm font-medium text-gray-400">AI Matching, 정산, 데이터</p>
+                            <p className="mt-4 text-sm font-medium text-gray-400">AI Matching, 시설 정보, 데이터</p>
                         </div>
 
                         {/* Nodes - Left (Caregiver, Patient) */}
@@ -181,7 +181,7 @@ export default function AiMatching() {
                                     { id: 1, role: "[환자/보호자]", text: "대시보드에서 특정 시간(서비스 슬롯)에 간병 매칭을 요청합니다.", color: "bg-rose-500" },
                                     { id: 2, role: "[AI 코어]", text: "요청을 분석하여 최적의 [간병인]에게 알림을 전송합니다.", color: "bg-amber-500" },
                                     { id: 3, role: "[간병인]", text: "요청을 수락하고, 서비스 시작 시 [병원 관리자]는 케어 현황을 모니터링합니다.", color: "bg-green-500" },
-                                    { id: 4, role: "[AI 코어]", text: "서비스 완료 후, 자동으로 정산 및 분석 리포트를 생성합니다.", color: "bg-blue-500" },
+                                    { id: 4, role: "[AI 코어]", text: "서비스 완료 후, 케어 기록을 정리해 분석 리포트를 생성합니다.", color: "bg-blue-500" },
                                     { id: 5, role: "[플랫폼 관리자]", text: "이 모든 과정의 데이터와 흐름을 실시간으로 감독합니다.", color: "bg-purple-500" }
                                 ].map((step) => (
                                     <div key={step.id} className="flex gap-4 p-4 rounded-xl hover:bg-white/5 transition-colors group">
