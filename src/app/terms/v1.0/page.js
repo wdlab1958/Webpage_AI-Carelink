@@ -3,7 +3,8 @@
 import { motion } from 'framer-motion';
 import { FileText, ChevronRight } from 'lucide-react';
 import Link from 'next/link';
-import { LEGAL_ANNOUNCED_AT, LEGAL_CURRENT_VERSION, LEGAL_EFFECTIVE_AT } from '@/content/legal-meta';
+// ADR-0001(2026-12-16): 다음 개정은 v2.0(v1.1 철회)
+import { ADR0001_ANNOUNCED_AT as LEGAL_ANNOUNCED_AT, ADR0001_VERSION as LEGAL_CURRENT_VERSION, ADR0001_EFFECTIVE_AT as LEGAL_EFFECTIVE_AT } from '@/content/legal-meta-adr0001';
 
 /** embedded=true: /terms 기본 뷰(시행일 전 현행 약관)로 렌더. notice: 버전 게이트 안내 요소 */
 export default function TermsV1Page({ embedded = false, notice = null } = {}) {

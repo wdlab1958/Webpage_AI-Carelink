@@ -3,8 +3,8 @@
  *  • 대상 4종: 이용약관(terms-v3.js), 간병인 이용약관(terms-caregiver-v2.js), 간병인 개인정보처리방침(privacy-caregiver-v2.js),
  *    전자상거래 고지(ecommerce-notice-v2.js), 통합 개인정보처리방침(privacy-v3.js — v1.1 개정안 privacy-v2.js 기반, 2026-12-16 추가).
  *    현행 파일(terms-v2.js·privacy-v2.js 등)은 그대로 둔다(공고본·개정안 보존).
- *  • 상태는 항상 'draft'. 어떤 페이지도 이 파일들을 import 하지 않는다 → 공개 화면(www)과 앱 DB 에 노출되지 않는다.
- *  • 공고일·시행일은 내부 결재(G1) 전이므로 정하지 않는다. 아래 자리표시 문자열을 그대로 렌더링한다.
+ *  • 2026-12-16 공고(사용자 지시): 공고일 2026-12-16 · 시행일 2027-02-01(사전공지 47일). 2026-11-30 재공고한 v1.1(용역 모델)은 시행하지 않고 철회.
+ *    공고한 4종은 /terms · /terms-caregiver · /privacy-caregiver · /ecommerce-notice 가 import 한다. 통합 개인정보처리방침(privacy-v3.js)은 draft.
  *
  * ── 활성화 절차 (G1 결재 후 사람이 지시할 때만) ─────────────────────────────────────────────
  *  1. 아래 ADR0001_ANNOUNCED_AT·ADR0001_EFFECTIVE_AT 를 실제 날짜(YYYY-MM-DD)로 바꾸고, ADR0001_STATUS_CODE 를 'announced' 로.
@@ -24,17 +24,23 @@
  */
 
 export const ADR0001_VERSION = '2.0';
-/** draft 만 허용(활성화 절차 1 전까지) */
-export const ADR0001_STATUS_CODE = 'draft';
-// TODO(ADR-0001:G1) 공고일·시행일 — 내부 결재 후 기재
-export const ADR0001_ANNOUNCED_AT = '[공고일 — G1 이후 기재]';
-export const ADR0001_EFFECTIVE_AT = '[시행일 — G1 이후 기재]';
-/** 이 초안들이 대체하는 공고본 */
-export const ADR0001_PREVIOUS = { version: '1.1', announcedAt: '2026-11-29', effectiveAt: '2027-01-01' };
+/** 공고 상태 — 2026-12-16 사용자 지시로 공고(이용약관·간병인 이용약관·간병인 개인정보처리방침·전자상거래 고지 4종).
+ *  통합 개인정보처리방침(privacy-v3.js)은 v1.1 의 {{ }} 사실관계 자리표시가 남아 있어 draft 로 둔다(meta 에서 개별 지정). */
+export const ADR0001_STATUS_CODE = 'announced';
+export const ADR0001_ANNOUNCED_AT = '2026-12-16';
+export const ADR0001_EFFECTIVE_AT = '2027-02-01';
+export const ADR0001_MIN_NOTICE_DAYS = 30;
+/** 지금 시행 중인 종전 버전 — 이용약관·통합 개인정보처리방침 v1.0. (간병인 약관·간병인 방침·전자상거래 고지는 시행된 종전 버전이 없다) */
+export const ADR0001_PREVIOUS = { version: '1.0', announcedAt: '2025-12-25', effectiveAt: '2026-01-01' };
+/** 시행하지 않고 철회한 개정안(용역 모델 재공고본) */
+export const ADR0001_WITHDRAWN = { version: '1.1', announcedAt: '2026-11-30', effectiveAt: '2027-01-01', withdrawnAt: '2026-12-16' };
+export const ADR0001_WITHDRAWN_SENTENCE = `${ADR0001_WITHDRAWN.announcedAt}에 공고한 개정안(v${ADR0001_WITHDRAWN.version})은 시행하지 않고 ${ADR0001_WITHDRAWN.withdrawnAt}에 철회합니다.`;
+export const ADR0001_WITHDRAWN_SUMMARY = `공고(재공고 ${ADR0001_WITHDRAWN.announcedAt}) 후 시행하지 않고 ${ADR0001_WITHDRAWN.withdrawnAt} 철회 — v2.0 으로 대체`;
 
-export const ADR0001_STATUS_LINE = '초안(v2.0) — 내부 결재 전입니다. 공고 전까지는 현행 문서(v1.1)가 적용됩니다.';
+export const ADR0001_STATUS_LINE = `공고 완료 — ${ADR0001_EFFECTIVE_AT}부터 시행됩니다.`;
+export const ADR0001_DRAFT_LINE = '초안(v2.0) — 공고 전입니다. 공고 전까지는 현행 문서가 적용됩니다.';
 
-/** v2.0 문서 META */
+/** v2.0 문서 META (status 등은 extra 로 덮어쓸 수 있다) */
 export const adr0001Meta = (extra = {}) => ({
   version: ADR0001_VERSION,
   status: ADR0001_STATUS_CODE,
@@ -46,6 +52,10 @@ export const adr0001Meta = (extra = {}) => ({
   previousEffectiveAt: ADR0001_PREVIOUS.effectiveAt,
   ...extra,
 });
+
+/** 공고 배너 문장 */
+export const adr0001AnnouncementSentence = (noun = '약관', particle = '은') =>
+  `이 ${noun}(v${ADR0001_VERSION})${particle} ${ADR0001_ANNOUNCED_AT}에 공고되었고 ${ADR0001_EFFECTIVE_AT}부터 시행됩니다.`;
 
 /** 부칙·변경 조항용 문장 */
 export const adr0001EffectiveClause = (noun = '약관', particle = '은') =>
@@ -60,14 +70,24 @@ const FORBIDDEN_RE = new RegExp(ADR0001_FORBIDDEN_WORDS.join('|'), 'g');
 
 const flatten = (t) => (typeof t === 'string' ? t : JSON.stringify(t ?? ''));
 
-/** 초안 검사 — 상태가 draft 이고 금칙어가 없는지. 위반 시 throw. */
+const DAY = 86400000;
+const daysBetween = (a, b) => Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / DAY);
+
+/** v2.0 문서 검사 — draft|announced, 금칙어 0건. announced 이면 공고일·시행일 공통값·사전공지 30일 이상·결정 대기 표시 0건. 위반 시 throw(빌드 실패). */
 export function assertAdr0001Draft(label, meta, texts = []) {
   const problems = [];
-  if (meta.status !== 'draft') problems.push(`status=${meta.status} (G1 전에는 draft 만 허용)`);
+  if (!['draft', 'announced'].includes(meta.status)) problems.push(`status=${meta.status} (draft|announced 만 허용)`);
   if (meta.version !== ADR0001_VERSION) problems.push(`version=${meta.version} ≠ ${ADR0001_VERSION}`);
   const blob = texts.map(flatten).join('\n');
   const hits = [...new Set(blob.match(FORBIDDEN_RE) || [])];
   if (hits.length) problems.push(`금칙어 잔존: ${hits.join(', ')}`);
+  if (meta.status === 'announced') {
+    if (meta.announcedAt !== ADR0001_ANNOUNCED_AT || meta.effectiveAt !== ADR0001_EFFECTIVE_AT) problems.push(`공고일·시행일이 공통값(${ADR0001_ANNOUNCED_AT}·${ADR0001_EFFECTIVE_AT})과 다름`);
+    const notice = daysBetween(meta.announcedAt, meta.effectiveAt);
+    if (!(notice >= ADR0001_MIN_NOTICE_DAYS)) problems.push(`사전공지 ${notice}일 < ${ADR0001_MIN_NOTICE_DAYS}일`);
+    const pending = adr0001Pending(texts);
+    if (pending.length) problems.push(`결정 대기 표시 잔존: ${pending.join(', ')}`);
+  }
   if (problems.length) throw new Error(`[ADR-0001] ${label} v${meta.version} 검증 실패: ${problems.join('; ')}`);
   return true;
 }

@@ -36,6 +36,7 @@ for (const [k, d] of Object.entries(DRAFTS)) {
     const m = await loadContent(d.mod);
     const md = m[d.meta];
     const arts = articlesOf(m);
+    d.status = md.status;
     loaded[k] = { arts, text: textOf(arts), nums: new Set(arts.map((a) => (a.title.match(/^제(\d+)조/) || [])[1]).filter(Boolean).map(Number)) };
     console.log(`✓ ${d.label.padEnd(22)} status=${md.status} · 조문 ${arts.length}개 · 공고 ${md.announcedAt} · 시행 ${md.effectiveAt}`);
   } catch (e) { console.error(`✖ ${d.label}: ${e.message}`); fail = true; }
@@ -75,10 +76,12 @@ const walk = (p, out = []) => {
   if (/\.(js|jsx|mjs|ts|tsx)$/.test(p)) out.push(p);
   return out;
 };
-const importRe = new RegExp(`content/(${[...Object.values(DRAFTS).map((d) => d.mod), 'legal-meta-adr0001'].join('|')})['"]`);
+// draft 인 문서만 공개 금지(공고된 문서는 페이지가 import 한다)
+const draftMods = Object.values(DRAFTS).filter((d) => d.status === 'draft').map((d) => d.mod);
+const importRe = draftMods.length ? new RegExp(`content/(${draftMods.join('|')})['"]`) : /$^/;
 const leaks = [...walk(path.join(root, 'src/app')), ...walk(path.join(root, 'src/components'))].filter((p) => importRe.test(fs.readFileSync(p, 'utf8')));
-if (leaks.length && meta.ADR0001_STATUS_CODE === 'draft') { console.error('✖ draft 인데 페이지가 초안을 import 합니다(G1 전 공개 금지):\n   ' + leaks.map((p) => path.relative(root, p)).join('\n   ')); fail = true; }
-else console.log('✓ 공개 페이지에서 초안 import 0건');
+if (leaks.length) { console.error('✖ draft 문서를 페이지가 import 합니다(공고 전 공개 금지):\n   ' + leaks.map((p) => path.relative(root, p)).join('\n   ')); fail = true; }
+else console.log(`✓ 공개 페이지에서 draft 문서 import 0건 (draft: ${draftMods.join(', ') || '없음'})`);
 
 // 4) 결정 대기 목록
 const pending = {};

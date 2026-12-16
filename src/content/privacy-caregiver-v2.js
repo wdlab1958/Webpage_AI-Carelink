@@ -4,18 +4,19 @@
  *  • 활성화 절차·공고일·시행일은 ./legal-meta-adr0001.js 머리말을 따른다(G1 내부 결재 후).
  *  • v1.1 대비 주요 변경: 회사가 간병비를 지급하지 않으므로 간병비 수령 계좌·출금 확인용 신분증/통장 사본·소득 지급 자료를 새로 수집하지 않음.
  *    종전에 수집한 계좌·소득 자료의 보존·파기 기준은 6.④ — 기간은 개인정보보호책임자 결정(G4) 전까지 자리표시.
- *  • 결정 대기: TODO(ADR-0001:G1) 시행일·공고일, TODO(ADR-0001:G4) 종전 수집 계좌·소득 자료의 보존·파기 기간.
+ *  • 2026-12-16 공고 시 확정(사용자 지시): 공고일 2026-12-16·시행일 2027-02-01, v1.1 철회, 매칭 무료(G2), 요금 29,000/59,000(G3), 제휴사는 화면 게시(G5), 종전 수집 계좌는 법정 보존 후·그 밖에는 시행일+30일 내 파기(G4, CPO 확인 권장).
  */
 import {
-  ADR0001_ANNOUNCED_AT, ADR0001_EFFECTIVE_AT, ADR0001_PREVIOUS,
+  ADR0001_ANNOUNCED_AT, ADR0001_EFFECTIVE_AT, ADR0001_PREVIOUS, ADR0001_WITHDRAWN, ADR0001_WITHDRAWN_SENTENCE, ADR0001_WITHDRAWN_SUMMARY,
   adr0001EffectiveClause, adr0001Meta, assertAdr0001Draft,
 } from './legal-meta-adr0001';
 
-export const CAREGIVER_PRIVACY_META = adr0001Meta({ previousHref: '/privacy-caregiver' });
+// 시행된 종전 버전이 없다 — 시행일 전까지는 통합 개인정보처리방침 v1.0 이 적용
+export const CAREGIVER_PRIVACY_META = adr0001Meta({ previousVersion: undefined, previousAnnouncedAt: undefined, previousEffectiveAt: undefined });
 
 export const CAREGIVER_PRIVACY_HISTORY = [
   { version: '1.0', announcedAt: '2026-10-14', effectiveAt: '—', summary: '초안 게시(미시행) — 간병인·병원동행 매니저 회원 전용(자격·경력, 정산·소득 자료, 보호자 제공 항목, 보험·결격사유, 위치정보, 자동화된 결정)' },
-  { version: ADR0001_PREVIOUS.version, announcedAt: ADR0001_PREVIOUS.announcedAt, effectiveAt: ADR0001_PREVIOUS.effectiveAt, summary: '전 법적 고지 공고일·시행일 통일, 공고' },
+  { version: ADR0001_WITHDRAWN.version, announcedAt: ADR0001_WITHDRAWN.announcedAt, effectiveAt: '시행 안 함(철회)', summary: ADR0001_WITHDRAWN_SUMMARY },
   { version: '2.0', announcedAt: ADR0001_ANNOUNCED_AT, effectiveAt: ADR0001_EFFECTIVE_AT, summary: '간병비 수령 계좌·출금 확인용 신분증/통장 사본·소득 지급 자료 수집 중단, 종전 수집분 보존·파기 기준 신설' },
 ];
 
@@ -73,9 +74,9 @@ export const CAREGIVER_PRIVACY_CHAPTERS = [{ title: '본문', articles: [
       ['간병 사실 확인 서류(보호자 보험 청구용)에 기재된 근무 기록', '서비스 종료 후 5년', '전자상거래법(재화·용역 공급 기록) 및 분쟁 대응'],
     ]),
     bodyAfter: `③ 파기 방법: 전자적 파일은 복구·재생할 수 없는 기술적 방법으로 삭제하고, 종이 문서는 분쇄 또는 소각합니다. 분쟁이 있는 경우 해결 시까지 관련 정보를 보유합니다.
-④ 종전 방침(v${ADR0001_PREVIOUS.version} 이하)에 따라 수집한 정보의 처리: 회사는 이 방침 시행일부터 간병비 수령 계좌(은행·계좌번호·예금주), 출금 확인용으로 받은 신분증·통장 사본, 소득 지급 관련 정보를 새로 수집하지 않습니다. 이미 수집한 정보는 다음과 같이 처리합니다.
-  · 관계 법령에 보존 의무가 있는 자료(거래 기록, 소득 지급 관련 자료 등): 해당 법령이 정한 기간 동안 다른 정보와 분리하여 보관한 뒤 파기합니다. [보존 대상과 기간 — TODO(ADR-0001:G4) 개인정보보호책임자 결정 후 기재]
-  · 보존 의무가 없는 계좌 정보와 출금 확인용 신분증·통장 사본: [파기 시점 — TODO(ADR-0001:G4) 개인정보보호책임자 결정 후 기재]에 파기합니다.
+④ 이 방침 시행 전에 수집한 정보의 처리: 회사는 이 방침 시행일부터 간병비 수령 계좌(은행·계좌번호·예금주), 출금 확인용으로 받은 신분증·통장 사본, 소득 지급 관련 정보를 새로 수집하지 않습니다. 이미 수집한 정보는 다음과 같이 처리합니다.
+  · 관계 법령에 보존 의무가 있는 자료(거래 기록, 소득 지급 관련 자료 등): 해당 법령이 정한 기간(예: 전자상거래법상 대금결제 기록 5년, 국세기본법상 장부·증빙서류 5년) 동안 다른 정보와 분리하여 보관한 뒤 파기합니다.
+  · 보존 의무가 없는 계좌 정보와 출금 확인용 신분증·통장 사본: 이 방침 시행일부터 30일 이내에 파기합니다.
   · 간병인 회원은 언제든지 이 정보의 삭제를 요구할 수 있으며, 회사는 법령상 보존 의무가 있는 경우를 제외하고 지체 없이 삭제합니다.` },
 
   { title: '7. 개인정보 처리의 위탁 및 국외 이전', body: `회사는 서비스 인프라 운영, 휴대전화 본인확인, 알림톡·문자·이메일 발송 등의 업무를 위탁하고 있으며, 수탁자 명단·위탁 업무·보유 기간과 국외 이전 여부는 통합 개인정보처리방침(/privacy) 제8조·제9조와 같습니다. 회사는 위탁계약 시 「개인정보 보호법」 제26조에 따른 사항을 문서에 명시하고 수탁자를 감독합니다. AI 추천·추천 사유 생성은 회사 서버 내부에서 자체 운영하는 모델로 처리하며 외부 AI API 에 개인정보를 전송하지 않습니다. 종전 방침에 따라 결제대행사에 맡겼던 간병비 지급 관련 정보의 처리는 6.④를 따릅니다.` },
@@ -116,7 +117,7 @@ export const CAREGIVER_PRIVACY_CHAPTERS = [{ title: '본문', articles: [
 • 대검찰청: www.spo.go.kr / 국번없이 1301
 • 경찰청 사이버범죄 신고시스템: ecrm.police.go.kr / 국번없이 182` },
 
-  { title: '15. 개인정보처리방침의 변경', body: `① ${adr0001EffectiveClause('방침', '은').replace('이 방침', '본 방침')} 시행일 전까지는 종전 방침(v${ADR0001_PREVIOUS.version})이 적용됩니다.
+  { title: '15. 개인정보처리방침의 변경', body: `① ${adr0001EffectiveClause('방침', '은').replace('이 방침', '본 방침')} 시행일 전까지는 「개인정보처리방침(통합)」 현행 버전(v${ADR0001_PREVIOUS.version})이 적용됩니다. ${ADR0001_WITHDRAWN_SENTENCE}
 ② 정보주체 권리에 중요한 변경은 시행 7일 전(불리한 변경은 30일 전)부터 공지하고, 불리한 변경은 이메일·앱 알림으로 개별 통지합니다. 수탁자 추가 등 경미한 변경은 통합 개인정보처리방침의 일괄 공지에 따릅니다.
 ③ 이전 버전은 개정 이력에서 열람할 수 있습니다.` },
 ] }];

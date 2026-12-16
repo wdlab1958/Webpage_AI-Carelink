@@ -8,20 +8,21 @@
  *    - v1.1 제17조(대금과 공제·지급 계좌·소득 자료) 삭제 → 제16조(간병비의 결정과 지급)로 대체
  *    - v1.1 제16조(외부 거래 금지)와 금지행위 중 외부 거래 유도 삭제, 각 조의 지급 보류·지급 정지 조치 삭제
  *    - 조 번호가 바뀜(v1.1 제18조 → 제17조 …). 다른 문서에서 이 약관 조문을 가리키면 함께 고친다.
- *  • 결정 대기: TODO(ADR-0001:G1) 시행일·공고일·경과조치.
+ *  • 2026-12-16 공고 시 확정(사용자 지시): 공고일 2026-12-16·시행일 2027-02-01, v1.1 철회, 매칭 무료(G2), 요금 29,000/59,000(G3), 제휴사는 화면 게시(G5), 종전 수집 계좌는 법정 보존 후·그 밖에는 시행일+30일 내 파기(G4, CPO 확인 권장).
  */
 import { COMPANY_LINE } from './terms-v2';
 import {
-  ADR0001_ANNOUNCED_AT, ADR0001_EFFECTIVE_AT, ADR0001_PREVIOUS,
+  ADR0001_ANNOUNCED_AT, ADR0001_EFFECTIVE_AT, ADR0001_PREVIOUS, ADR0001_WITHDRAWN, ADR0001_WITHDRAWN_SENTENCE, ADR0001_WITHDRAWN_SUMMARY,
   adr0001EffectiveClause, adr0001Meta, assertAdr0001Draft,
 } from './legal-meta-adr0001';
 
-export const CAREGIVER_TERMS_META = adr0001Meta({ previousHref: '/terms-caregiver' });
+// 시행된 종전 버전이 없다(v1.0 초안 게시·v1.1 철회) — 시행일 전까지는 서비스 이용약관 v1.0 이 적용
+export const CAREGIVER_TERMS_META = adr0001Meta({ previousVersion: undefined, previousAnnouncedAt: undefined, previousEffectiveAt: undefined });
 export { COMPANY_LINE };
 
 export const CAREGIVER_TERMS_HISTORY = [
   { version: '1.0', announcedAt: '2026-10-14', effectiveAt: '—', summary: '초안 게시(미시행) — 간병인·병원동행 매니저 회원 전용 약관(가입·자격 확인·외국인·일감 지원·정산·취소 페널티·외부 거래 금지·보험·결격사유·연락두절)' },
-  { version: ADR0001_PREVIOUS.version, announcedAt: ADR0001_PREVIOUS.announcedAt, effectiveAt: ADR0001_PREVIOUS.effectiveAt, summary: '전 법적 고지 공고일·시행일 통일, 공고' },
+  { version: ADR0001_WITHDRAWN.version, announcedAt: ADR0001_WITHDRAWN.announcedAt, effectiveAt: '시행 안 함(철회)', summary: ADR0001_WITHDRAWN_SUMMARY },
   { version: '2.0', announcedAt: ADR0001_ANNOUNCED_AT, effectiveAt: ADR0001_EFFECTIVE_AT, summary: '간병비를 보호자에게 직접 받는 구조로 전환 — 회사의 간병비 수령·보관·지급 조항, 지급 계좌·소득 자료 조항, 외부 거래 금지 조항 삭제' },
 ];
 
@@ -169,8 +170,8 @@ export const CAREGIVER_TERMS_CHAPTERS = [
 ④ 이 약관에서 정하지 않은 사항은 「서비스 이용약관」, 직업안정법, 전자상거래 등에서의 소비자보호에 관한 법률, 전자문서 및 전자거래 기본법, 전자서명법, 개인정보 보호법, 위치정보법, 인공지능 기본법, 그 밖의 관계 법령에 따릅니다.` },
   ] },
   { title: '부칙', articles: [
-    // TODO(ADR-0001:G1): 제2조 경과조치는 ADR-0001 P0-2 진행 중 거래 조사 결과를 보고 법무 확인 후 확정.
-    { title: '부칙', body: `제1조 (시행일) ${adr0001EffectiveClause('약관', '은')}
+    // 확정(2026-12-16, G1): 제2조 경과조치는 ADR-0001 P0-2 진행 중 거래 조사 결과를 보고 법무 확인 후 확정.
+    { title: '부칙', body: `제1조 (시행일) ${adr0001EffectiveClause('약관', '은')} 시행일 전까지는 「서비스 이용약관」(v${ADR0001_PREVIOUS.version})이 적용됩니다. ${ADR0001_WITHDRAWN_SENTENCE}
 제2조 (경과조치) 이 약관 시행 전에 가입한 간병인 회원에게도 시행일부터 이 약관이 적용됩니다. 다만 이 약관 시행 전에 종전 약관에 따라 결제가 이루어진 간병·병원동행 건은 그 건이 끝날 때까지 종전 약관을 적용합니다.` },
   ] },
 ];

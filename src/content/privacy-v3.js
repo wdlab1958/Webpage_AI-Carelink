@@ -12,9 +12,12 @@
  *    그 밖에 제1조·제16조·제20조 쇼핑몰·계좌 표현, 제21조 시행 문구.
  *  • 결정 대기: TODO(ADR-0001:G1) 공고일·시행일, TODO(ADR-0001:G4) 종전 수집 계좌·소득 자료의 보존·파기 기간.
  */
-import { ADR0001_ANNOUNCED_AT, ADR0001_EFFECTIVE_AT, adr0001EffectiveClause, adr0001Meta, assertAdr0001Draft } from './legal-meta-adr0001';
+import { ADR0001_ANNOUNCED_AT, ADR0001_DRAFT_LINE, ADR0001_EFFECTIVE_AT, adr0001EffectiveClause, adr0001Meta, assertAdr0001Draft } from './legal-meta-adr0001';
 
+// draft 유지(2026-12-16): v1.1 에서 이어진 {{ }} 사실관계 자리표시(수탁자 등) 30건을 회사가 채운 뒤 공고한다.
 export const PRIVACY_META = adr0001Meta({
+  status: 'draft',
+  statusLine: ADR0001_DRAFT_LINE,
   previousVersion: '1.1',
   previousAnnouncedAt: '(v1.1 개정안 — 공고 전)',
   previousEffectiveAt: '—',
@@ -24,7 +27,7 @@ export const PRIVACY_META = adr0001Meta({
 export const PRIVACY_HISTORY = [
   { version: '1.0', announcedAt: '—', effectiveAt: '—', summary: '최초 제정' },
   { version: '1.1', announcedAt: '(공고 전)', effectiveAt: '—', summary: '처리자 명칭 정정, 수탁자 실명 공개, 이용자 유형별 항목, 위치정보·자동화된 결정·국외이전·가명정보·생성형 AI 조항 신설, 보유기간 정비' },
-  { version: '2.0', announcedAt: ADR0001_ANNOUNCED_AT, effectiveAt: ADR0001_EFFECTIVE_AT, summary: '월정액 정보 서비스 전환 — 간병인 계좌·소득 지급 자료 수집 중단과 종전 수집분 처리, 결제 대상을 유료 멤버십으로 한정, 직접 판매(배송) 항목 삭제' },
+  { version: '2.0', announcedAt: '(공고 전)', effectiveAt: '—', summary: '월정액 정보 서비스 전환 — 간병인 계좌·소득 지급 자료 수집 중단과 종전 수집분 처리, 결제 대상을 유료 멤버십으로 한정, 직접 판매(배송) 항목 삭제' },
 ];
 
 const T = (head, rows) => ({ head, rows });
