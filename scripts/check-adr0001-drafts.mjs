@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * ADR-0001 v2.0 법적 문서 초안 검사 — `npm run check:adr0001`
- *  1) 4종(terms-v3 · terms-caregiver-v2 · privacy-caregiver-v2 · ecommerce-notice-v2)이 status=draft 이고 금칙어가 없는지
+ *  1) 5종(terms-v3 · terms-caregiver-v2 · privacy-caregiver-v2 · ecommerce-notice-v2 · privacy-v3)이 status=draft 이고 금칙어가 없는지
  *     (모듈 로드 시 assertAdr0001Draft 가 실행된다)
  *  2) 초안끼리의 조문 참조(「서비스 이용약관」 제N조, 간병인 이용약관 제N조, 같은 문서 안의 제N조)가 실제 조문을 가리키는지
  *  3) 어떤 페이지(src/app, src/components)도 초안 모듈을 import 하지 않는지 — G1 전 공개 방지
@@ -19,6 +19,7 @@ const DRAFTS = {
   termsCaregiver: { label: '간병인 이용약관 v2.0', mod: 'terms-caregiver-v2', meta: 'CAREGIVER_TERMS_META' },
   privacyCaregiver: { label: '간병인 개인정보처리방침 v2.0', mod: 'privacy-caregiver-v2', meta: 'CAREGIVER_PRIVACY_META', noSelf: true },
   ecommerce: { label: '전자상거래 고지 v2.0', mod: 'ecommerce-notice-v2', meta: 'ECOMMERCE_META' },
+  privacy: { label: '개인정보처리방침(통합) v2.0', mod: 'privacy-v3', meta: 'PRIVACY_META' },
 };
 
 const articlesOf = (m) => {

@@ -1,7 +1,8 @@
 /**
  * ADR-0001(B2C 월정액 정보 제공 모델 전환) 법적 문서 v2.0 초안 공통 메타 — 2026-12-15 작성.
  *  • 대상 4종: 이용약관(terms-v3.js), 간병인 이용약관(terms-caregiver-v2.js), 간병인 개인정보처리방침(privacy-caregiver-v2.js),
- *    전자상거래 고지(ecommerce-notice-v2.js). 현행 v1.1 파일(terms-v2.js 등)은 그대로 둔다(공고본 보존).
+ *    전자상거래 고지(ecommerce-notice-v2.js), 통합 개인정보처리방침(privacy-v3.js — v1.1 개정안 privacy-v2.js 기반, 2026-12-16 추가).
+ *    현행 파일(terms-v2.js·privacy-v2.js 등)은 그대로 둔다(공고본·개정안 보존).
  *  • 상태는 항상 'draft'. 어떤 페이지도 이 파일들을 import 하지 않는다 → 공개 화면(www)과 앱 DB 에 노출되지 않는다.
  *  • 공고일·시행일은 내부 결재(G1) 전이므로 정하지 않는다. 아래 자리표시 문자열을 그대로 렌더링한다.
  *
@@ -15,6 +16,7 @@
  *       src/app/terms-caregiver/page.js  previous = terms-caregiver.js(v1.1),     current = terms-caregiver-v2.js(v2.0)
  *       src/app/privacy-caregiver/page.js previous = privacy-caregiver.js(v1.1),  current = privacy-caregiver-v2.js(v2.0)
  *       src/app/ecommerce-notice/page.js previous = ecommerce-notice.js(v1.1),    current = ecommerce-notice-v2.js(v2.0)
+ *       src/app/privacy/page.js          privacy-v2.js(v1.1 개정안) 대신 privacy-v3.js(v2.0) — v1.1 이 먼저 공고되지 않았다면 v1.0 → v2.0 으로 바로 개정
  *     (v1.1 화면은 /terms/v1.1 같은 보존 경로로 옮기고, 각 META 의 previousVersion/previousEffectiveAt/previousHref 를 채운다.)
  *  4. scripts/check-legal-placeholders.mjs·check-legal-xrefs.mjs 의 DOCS 목록에 v2.0 모듈을 추가한다.
  *  5. 앱 쪽: `node scripts/export-terms-text.mjs ../AiCarelink --adr0001` 로 backend/legal/terms_of_service_v2.0.txt 재생성 후
