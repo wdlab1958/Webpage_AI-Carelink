@@ -123,6 +123,41 @@ export default function ServiceIntro() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════════
+         STRUCTURE — 서비스 개념도 v2.0 (ADR-0001 정보 제공 모델, 약관 v2.0 2026-12-16 공고)
+         원본: AiCarelink 저장소 docs/AI CareLink 서비스 개념도_v2.0.html
+         ═══════════════════════════════════════════════════════════ */}
+      <section className="section-sm" id="structure">
+        <div className="container">
+          <div className="section-header">
+            <div className="section-label">서비스 구조</div>
+            <h2>AI CareLink 서비스 개념도</h2>
+            <p>요양 정보와 간병인 찾기를 제공하고, 간병비는 보호자와 간병인이 직접 주고받습니다. 회사가 받는 돈은 유료 멤버십 월 이용료뿐입니다.</p>
+          </div>
+          <motion.a
+            href="/images/service-concept-v2.png"
+            target="_blank"
+            rel="noopener noreferrer"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="block rounded-2xl border border-white/10 overflow-hidden glass hover:border-white/30 transition-colors"
+          >
+            <Image
+              src="/images/service-concept-v2.webp"
+              alt="AI CareLink 서비스 개념도: 이용자 접점(보호자·간병인·기관 앱), 외부 연계망(멤버십 정기결제·알림·요양기관 정보·판매처·AI), 플랫폼 프로세스(시설·급여 정보, 요청서, AI 추천·지원, 선택·연결, 돌봄 수행, 보호자가 간병인에게 직접 지급), 결과 제공 채널"
+              width={2576}
+              height={1450}
+              sizes="(max-width: 1280px) 100vw, 1200px"
+              className="w-full h-auto"
+            />
+          </motion.a>
+          <p className="text-center text-sm text-gray-500 mt-3">
+            이미지를 누르면 원본 크기로 볼 수 있습니다 · 2026-12-16 기준
+          </p>
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════════════════════════
          PERSONA TABS — 3대 고객 유형별 상세
          ═══════════════════════════════════════════════════════════ */}
       <section className="section-sm">
