@@ -79,8 +79,8 @@ const personas = [
     emoji: '🤲',
     title: '전문 간병인',
     subtitle: '나에게 맞는 환자와 연결되기',
-    desc: '희망 근무 시간, 전문 분야, 지역을 등록하면 AI가 최적의 환자-간병인 매칭을 제안합니다. 전자 근로계약, 근무 기록, 자동 급여 정산, 경력 관리까지 앱 하나로.',
-    benefits: ['희망 조건 기반 매칭 제안', '전자 근로계약 · 근무시간 자동 기록', '일한 만큼 투명하게 정산'],
+    desc: '희망 근무 시간, 전문 분야, 지역을 등록하면 AI가 최적의 환자-간병인 매칭을 제안합니다. 근무 기록과 경력 관리를 앱 하나로. 간병비는 보호자(또는 기관)에게 직접 받습니다.',
+    benefits: ['희망 조건 기반 매칭 제안', '근무시간 자동 기록', '소개 요금 없음 · 간병비는 직접'],
     colorClass: 'border-emerald-500/30',
     bgClass: 'bg-emerald-500/10',
     textClass: 'text-emerald-400',
@@ -103,7 +103,7 @@ const personas = [
 ];
 
 const domains = [
-  { icon: Settings, title: '플랫폼 관리자', desc: '회원·기관 승인, 정산·감사 로그, 운영 모니터링', color: 'text-purple-400', to: APP_PATHS.admin },
+  { icon: Settings, title: '플랫폼 관리자', desc: '회원·기관 승인, 멤버십·감사 로그, 운영 모니터링', color: 'text-purple-400', to: APP_PATHS.admin },
   { icon: Building2, title: '요양병원', desc: '병동 간병 관제, EMR·FHIR 연동, 청구 증빙', color: 'text-blue-400', to: APP_PATHS.hospital },
   { icon: HandHeart, title: '간병인', desc: '매칭 수락, 근무 기록, 급여·경력 관리', color: 'text-emerald-400', to: APP_PATHS.caregiver },
   { icon: Users, title: '환자 · 보호자', desc: '간병인 찾기, 케어 리포트, 병원동행 예약', color: 'text-rose-400', to: APP_PATHS.patient },
@@ -151,7 +151,8 @@ const policyTimeline = [
 
 const features = [
   { icon: <Brain className="text-purple-400 w-6 h-6" />, title: 'AI 정밀 매칭', desc: 'ADL, 질환, 위치, 예산, 희망 조건을 AI가 분석해 환자-간병인 최적 조합을 추천합니다.' },
-  { icon: <Wallet className="text-teal-400 w-6 h-6" />, title: '결제 · 정산 · 노무', desc: '에스크로 결제, 2교대·격일제 급여 계산, 원천징수 3.3%, 정산 명세서까지 자동화.' },
+  // ADR-0001: 회사는 간병비·급여를 받거나 지급하지 않는다 — 기관용 기능은 근무·교대 기록 집계까지.
+  { icon: <Wallet className="text-teal-400 w-6 h-6" />, title: '근무 · 교대 기록', desc: '2교대·격일제 근무시간을 자동 기록·집계해 기관의 급여 산정과 청구 증빙에 활용. 급여 지급은 기관이 직접 합니다.' },
   { icon: <Activity className="text-blue-400 w-6 h-6" />, title: '바이탈 · 케어 모니터링', desc: '바이탈 사인 · 투약 · 케어 일지를 실시간 기록하고 이상 징후 시 보호자에게 자동 알림.' },
   { icon: <MapPin className="text-amber-400 w-6 h-6" />, title: '실시간 위치 · 메시징', desc: '간병인 위치 공유, 긴급호출, 보호자-간병인-병원 3자 메시징.' },
   { icon: <Stethoscope className="text-rose-400 w-6 h-6" />, title: 'EMR · FHIR 통합', desc: 'HL7 FHIR 기반 병원 EMR 연동으로 환자 상태 · 처방 정보를 간병 현장에 안전하게 전달.' },

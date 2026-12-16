@@ -28,6 +28,7 @@ import {
   Mail,
 } from 'lucide-react';
 import AppLink from '@/components/AppLink';
+import InfoServices from '@/components/InfoServices';
 import { APP_PATHS, PROD_DOMAIN } from '@/lib/hosts';
 
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -62,13 +63,14 @@ const stakeholders = [
 ];
 
 const capabilityMap = [
-  { req: '간병인 직접고용 · 노무 관리', feat: '전자 근로계약 · 급여 자동 계산(2교대·격일제) · 원천징수 3.3% · 정산 명세서 · 4대보험 연동 항목', icon: FileCheck },
+  // ADR-0001: 회사는 간병비·급여를 받거나 지급하지 않는다. 직접고용 간병인의 급여 지급·세금·4대보험 신고는 병원이 직접 한다.
+  { req: '간병인 직접고용 · 노무 관리', feat: '전자 근로계약 · 근무시간·교대 기록 집계(2교대·격일제) — 급여 지급과 4대보험 신고는 병원이 직접 합니다', icon: FileCheck },
   { req: '간병인력 검증 · 표준교육 이수', feat: '자격 · 교육 이수 · 경력 · 범죄경력 확인 서류 온보딩, 검증 상태 프로필, 만료 알림', icon: BadgeCheck },
   { req: '근무 · 교대 · 서비스 제공 기록', feat: '간병인 앱 근무 시작/종료 기록, 위치 기반 출퇴근 확인, 바이탈 · 투약 · 케어 일지 타임스탬프', icon: Activity },
   { req: '급여 청구 증빙', feat: '병동별 · 환자별 간병 제공 기록을 청구 증빙 형식(근무 일지 · 서비스 내역 · 인력 현황)으로 자동 생성', icon: ClipboardList },
   { req: '질 평가 · 모니터링', feat: '병원 대시보드 — 병동별 배치율, 긴급호출 대응, 낙상 · 이상징후 알림, 보호자 만족도', icon: BarChart3 },
   { req: 'EMR 연계 · 환자 중증도', feat: 'HL7 FHIR 기반 EMR 연동, 환자 상태 · 처방 · 중증도(의료최고도/고도) 정보의 간병 현장 전달', icon: Stethoscope },
-  { req: '급여 대상 외 환자 · 재가 돌봄', feat: 'AI 매칭(요양원 2,364개소 · 간병인 풀), 병원동행 서비스, 케어 쇼핑몰(286 카탈로그)로 제도 밖 수요까지 커버', icon: MapPin },
+  { req: '급여 대상 외 환자 · 재가 돌봄', feat: '요양원 2,364개소 시설 정보, 간병인 찾기(AI 추천), 병원동행, 요양용품 정보(286개 상품 · 제휴 쇼핑몰 바로가기)로 제도 밖 수요까지 커버', icon: MapPin },
   { req: '보호자 · 간병인 접근성', feat: '환자·보호자 앱 · 간병인 앱(Android PWA) — 설치 없이 홈 화면 추가, 노인 친화 UI(KWCAG 2.2)', icon: Smartphone },
 ];
 
@@ -145,6 +147,7 @@ export default function Pilot2026Page() {
             <div className="flex flex-wrap justify-center gap-3">
               <a href="#policy" className="btn btn-primary btn-sm">급여화 로드맵 <ArrowRight size={16} /></a>
               <a href="#requirements" className="btn btn-outline btn-sm">제도 요건</a>
+              <a href="#family" className="btn btn-outline btn-sm">보호자용 시설 정보</a>
               <a href="#mapping" className="btn btn-outline btn-sm">대응 기능</a>
               <a href="#kvhs" className="btn btn-outline btn-sm">보훈공단 실증 제안(참여 추진 중)</a>
             </div>
@@ -248,13 +251,24 @@ export default function Pilot2026Page() {
         </div>
       </section>
 
+      {/* ── 보호자용: 2027 요양급여지원 시설 정보 (ADR-0001) ─────────── */}
+      <section id="family" className="section">
+        <div className="container">
+          <InfoServices
+            label="환자 · 보호자를 위한 AI CareLink"
+            heading="2027년 요양급여지원 시설 정보를 한곳에서"
+            intro="급여화가 시작되면 어느 요양병원이 지원 대상인지가 가장 먼저 궁금해집니다. 대상 시설이 발표되는 대로 시설 정보에 표시합니다. 시설 검색은 무료이고, 지원 시설의 상세 정보·비교와 제휴 할인은 프리미엄 월정액으로 제공합니다."
+          />
+        </div>
+      </section>
+
       {/* ── CAPABILITY MAPPING ───────────────────────────────────────── */}
       <section id="mapping" className="py-20 glass border-y border-white/5">
         <div className="container">
           <div className="section-header">
             <div className="section-label">AI CareLink 대응 기능</div>
             <h2>제도 요건 → 플랫폼 기능 매핑</h2>
-            <p>요양병원이 급여화에 참여하려면 「사람(인력 검증) · 기록(근무 · 서비스) · 돈(급여 · 청구)」이 한 시스템에서 맞물려야 합니다. 5개 도메인 통합 플랫폼이기에 가능한 구조입니다.</p>
+            <p>요양병원이 급여화에 참여하려면 「사람(인력 검증) · 기록(근무 · 서비스) · 청구 증빙」이 한 시스템에서 맞물려야 합니다. 5개 도메인 통합 플랫폼이기에 가능한 구조입니다.</p>
           </div>
 
           <div className="max-w-5xl mx-auto overflow-hidden rounded-2xl border border-white/10">

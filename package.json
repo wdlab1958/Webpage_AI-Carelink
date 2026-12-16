@@ -11,7 +11,8 @@
     "lint": "eslint",
     "check:no-localhost": "node scripts/check-no-localhost.mjs",
     "check:terms": "node scripts/check-legal-placeholders.mjs",
-    "check:legal": "node scripts/check-legal-placeholders.mjs && node scripts/check-legal-xrefs.mjs"
+    "check:legal": "node scripts/check-legal-placeholders.mjs && node scripts/check-legal-xrefs.mjs",
+    "check:adr0001": "node scripts/check-adr0001-drafts.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",
