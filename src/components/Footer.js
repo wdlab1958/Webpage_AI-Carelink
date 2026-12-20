@@ -59,7 +59,7 @@ export default function Footer() {
               <ul className="space-y-2.5">
                 <li><Link href="/service-intro" className="text-gray-500 hover:text-gray-300 text-sm transition-colors">서비스 소개</Link></li>
                 <li><Link href="/pilot-2026" className="text-gray-500 hover:text-gray-300 text-sm transition-colors">요양급여 · 시범사업</Link></li>
-                <li><Link href="/ai-matching" className="text-gray-500 hover:text-gray-300 text-sm transition-colors">AI 매칭</Link></li>
+                <li><Link href="/ai-matching" className="text-gray-500 hover:text-gray-300 text-sm transition-colors">간병인 찾기</Link></li>
                 <li><Link href="/community" className="text-gray-500 hover:text-gray-300 text-sm transition-colors">커뮤니티</Link></li>
               </ul>
             </div>

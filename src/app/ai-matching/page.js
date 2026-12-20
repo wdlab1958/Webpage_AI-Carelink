@@ -10,7 +10,7 @@ export default function AiMatching() {
     // Simplified Workflow Data
     const PATIENT_STEPS = [
         { id: 1, title: "간편 신청", desc: "앱에서 원하는 시간과 장소만 입력하세요.", icon: Smartphone, color: "bg-rose-500" },
-        { id: 2, title: "AI 매칭", desc: "나에게 딱 맞는 검증된 간병인을 찾습니다.", icon: Brain, color: "bg-purple-500" },
+        { id: 2, title: "간병인 찾기", desc: "AI 추천을 참고해 조건에 맞는 간병인을 직접 고르고 연결됩니다. 연결은 무료입니다.", icon: Brain, color: "bg-purple-500" },
         { id: 3, title: "안심 케어", desc: "실시간 리포트를 받으며 마음 편히 요양하세요.", icon: Heart, color: "bg-rose-400" },
     ];
 

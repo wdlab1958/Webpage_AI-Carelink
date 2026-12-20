@@ -11,7 +11,7 @@ const navLinks = [
   { href: '/service-intro', label: '서비스 소개' },
   { href: '/institution-guide', label: '요양병원·요양원 안내', highlight: true },
   { href: '/pilot-2026', label: '요양급여 · 시범사업' },
-  { href: '/ai-matching', label: 'AI 매칭' },
+  { href: '/ai-matching', label: '간병인 찾기' },
   { href: '/community', label: '커뮤니티' },
 ];
 
