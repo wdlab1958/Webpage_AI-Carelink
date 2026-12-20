@@ -67,7 +67,7 @@ const personas = [
     title: '환자 · 보호자',
     subtitle: '내 가족을 위한 맞춤 간병인 찾기',
     desc: 'AI가 환자의 건강 상태, 필요 돌봄 수준, 위치, 예산을 종합 분석하여 가장 적합한 간병인을 추천합니다. 스마트폰 앱의 실시간 케어 리포트로 먼 거리에서도 안심할 수 있습니다.',
-    benefits: ['AI 정밀 매칭 · 검증된 간병인 프로필', '바이탈 · 투약 · 케어 일지 실시간 확인', '급여화 대비 본인부담 자동 계산'],
+    benefits: ['AI 추천 · 자격 확인 간병인 프로필', '바이탈 · 투약 · 케어 일지 실시간 확인', '간병 급여화 대상 시설 · 본인부담 안내'],
     colorClass: 'border-rose-500/30',
     bgClass: 'bg-rose-500/10',
     textClass: 'text-rose-400',
@@ -79,8 +79,8 @@ const personas = [
     emoji: '🤲',
     title: '전문 간병인',
     subtitle: '나에게 맞는 환자와 연결되기',
-    desc: '희망 근무 시간, 전문 분야, 지역을 등록하면 AI가 최적의 환자-간병인 매칭을 제안합니다. 근무 기록과 경력 관리를 앱 하나로. 간병비는 보호자(또는 기관)에게 직접 받습니다.',
-    benefits: ['희망 조건 기반 매칭 제안', '근무시간 자동 기록', '소개 요금 없음 · 간병비는 직접'],
+    desc: '희망 근무 시간, 전문 분야, 지역을 등록하면 AI가 조건에 맞는 공고를 추천합니다. 근무 기록과 경력 관리를 앱 하나로. 간병비는 보호자(또는 기관)에게 직접 받습니다.',
+    benefits: ['희망 조건 기반 공고 추천', '근무시간 자동 기록', '소개 요금 없음 · 간병비는 직접'],
     colorClass: 'border-emerald-500/30',
     bgClass: 'bg-emerald-500/10',
     textClass: 'text-emerald-400',
@@ -105,7 +105,7 @@ const personas = [
 const domains = [
   { icon: Settings, title: '플랫폼 관리자', desc: '회원·기관 승인, 멤버십·감사 로그, 운영 모니터링', color: 'text-purple-400', to: APP_PATHS.admin },
   { icon: Building2, title: '요양병원', desc: '병동 간병 관제, EMR·FHIR 연동, 청구 증빙', color: 'text-blue-400', to: APP_PATHS.hospital },
-  { icon: HandHeart, title: '간병인', desc: '매칭 수락, 근무 기록, 급여·경력 관리', color: 'text-emerald-400', to: APP_PATHS.caregiver },
+  { icon: HandHeart, title: '간병인', desc: '공고 지원, 근무 기록, 경력 관리', color: 'text-emerald-400', to: APP_PATHS.caregiver },
   { icon: Users, title: '환자 · 보호자', desc: '간병인 찾기, 케어 리포트, 병원동행 예약', color: 'text-rose-400', to: APP_PATHS.patient },
 ];
 
@@ -115,14 +115,14 @@ const mobileApps = [
     tag: 'Android PWA',
     color: 'rose',
     to: APP_PATHS.patientMobile,
-    points: ['간병인 매칭 요청 · 수락 알림', '바이탈 · 투약 · 케어 일지 실시간 열람', '긴급호출 · 위치 공유 · 메시징', '병원동행(외래 동행) 서비스 요청'],
+    points: ['간병인 찾기 요청 · 지원 알림', '바이탈 · 투약 · 케어 일지 실시간 열람', '긴급호출 · 위치 공유 · 메시징', '병원동행(외래 동행) 서비스 요청'],
   },
   {
     title: '간병인 앱',
     tag: 'Android PWA',
     color: 'emerald',
     to: APP_PATHS.caregiverMobile,
-    points: ['매칭 제안 확인 · 일정 관리', '바이탈 · 투약 · 케어 일지 입력', '근무 시작/종료 기록 · 급여 조회', '보호자 · 병원과 실시간 메시징'],
+    points: ['추천 공고 확인 · 일정 관리', '바이탈 · 투약 · 케어 일지 입력', '근무 시작/종료 기록 · 근무 내역 조회', '보호자 · 병원과 실시간 메시징'],
   },
 ];
 
@@ -137,8 +137,8 @@ const problems = [
   { icon: Clock, label: '기존', text: '간병인을 구하는 데 시간이 오래 걸리기도 합니다', color: 'text-gray-500' },
   { icon: Wallet, label: '기존', text: '월 200~267만원 간병비 전액 사비 부담', color: 'text-gray-500' },
   { icon: ShieldCheck, label: '기존', text: '간병인 자격 · 교육 · 경력 확인 어려움', color: 'text-gray-500' },
-  { icon: Sparkles, label: 'AI CareLink', text: 'AI 매칭으로 조건에 맞는 간병인 즉시 추천', color: 'text-teal-400' },
-  { icon: TrendingUp, label: 'AI CareLink', text: '급여화 시 본인부담 100% → 30% 자동 반영', color: 'text-teal-400' },
+  { icon: Sparkles, label: 'AI CareLink', text: 'AI 추천으로 조건에 맞는 간병인을 빠르게 찾기', color: 'text-teal-400' },
+  { icon: TrendingUp, label: 'AI CareLink', text: '급여화 대상 여부와 본인부담(100% → 30% 안팎) 안내', color: 'text-teal-400' },
   { icon: BadgeCheck, label: 'AI CareLink', text: '자격 · 표준교육 이수 · 경력 검증 프로필', color: 'text-teal-400' },
 ];
 
@@ -150,7 +150,7 @@ const policyTimeline = [
 ];
 
 const features = [
-  { icon: <Brain className="text-purple-400 w-6 h-6" />, title: 'AI 정밀 매칭', desc: 'ADL, 질환, 위치, 예산, 희망 조건을 AI가 분석해 환자-간병인 최적 조합을 추천합니다.' },
+  { icon: <Brain className="text-purple-400 w-6 h-6" />, title: 'AI 간병인 추천', desc: 'ADL, 질환, 위치, 예산, 희망 조건을 AI가 분석해 조건에 맞는 간병인 후보를 추천합니다. 최종 선택은 보호자가 합니다.' },
   // ADR-0001: 회사는 간병비·급여를 받거나 지급하지 않는다 — 기관용 기능은 근무·교대 기록 집계까지.
   { icon: <Wallet className="text-teal-400 w-6 h-6" />, title: '근무 · 교대 기록', desc: '2교대·격일제 근무시간을 자동 기록·집계해 기관의 급여 산정과 청구 증빙에 활용. 급여 지급은 기관이 직접 합니다.' },
   { icon: <Activity className="text-blue-400 w-6 h-6" />, title: '바이탈 · 케어 모니터링', desc: '바이탈 사인 · 투약 · 케어 일지를 실시간 기록하고 이상 징후 시 보호자에게 자동 알림.' },
@@ -159,7 +159,7 @@ const features = [
   { icon: <Users className="text-emerald-400 w-6 h-6" />, title: '병원동행 서비스', desc: '외래 진료 동행 예약 · 배정 · 기록. 거동이 불편한 어르신의 통원을 함께합니다.' },
   { icon: <Lock className="text-purple-400 w-6 h-6" />, title: '보안 · 컴플라이언스', desc: '건강정보 AES-256 암호화, 민감정보 별도 동의, AI 기본법 · 의료법 · 개인정보보호법 준수.' },
   { icon: <FileCheck className="text-teal-400 w-6 h-6" />, title: '급여화 청구 증빙', desc: '간병인력 검증 · 근무시간 · 서비스 제공 기록을 급여 청구 증빙 형식으로 자동 생성.' },
-  { icon: <Zap className="text-blue-400 w-6 h-6" />, title: '실시간 알림', desc: '앱 푸시 · SMS로 긴급 상황, 매칭 결과, 일정 변경을 즉시 전달.' },
+  { icon: <Zap className="text-blue-400 w-6 h-6" />, title: '실시간 알림', desc: '앱 푸시 · SMS로 긴급 상황, 지원·연결 결과, 일정 변경을 즉시 전달.' },
 ];
 
 const trustBadges = [
@@ -482,13 +482,13 @@ export default function InstitutionGuide() {
               <h3 className="text-3xl font-bold mb-4">보훈병원 · 보훈요양원 현장에서 검증하는 AI 간병</h3>
               <p className="text-gray-400 text-lg mb-6 leading-relaxed">
                 한국보훈복지의료공단은 전국 보훈병원을 AI 의료 솔루션 실증 테스트베드로 개방하고 연계 희망기업을 조사하고 있습니다.
-                AI CareLink는 간병 급여화 대응 인력·기록 관리, 입원환자 바이탈·낙상 모니터링, 보훈요양원·재가 돌봄 매칭, EMR·FHIR 연동을 실증 과제로 제안합니다.
+                AI CareLink는 간병 급여화 대응 인력·기록 관리, 입원환자 바이탈·낙상 모니터링, 보훈요양원·재가 돌봄 간병인 연결, EMR·FHIR 연동을 실증 과제로 제안합니다.
               </p>
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-8">
                 {[
                   '간병인력 검증 · 근무기록 · 청구 증빙',
                   '스마트병동 바이탈 · 낙상 · 긴급호출',
-                  '보훈요양원 · 재가 돌봄 AI 매칭 · 병원동행',
+                  '보훈요양원 · 재가 돌봄 간병인 연결 · 병원동행',
                   'HL7 FHIR 기반 EMR 연동 파이프라인',
                 ].map(t => (
                   <li key={t} className="flex items-start gap-2 text-sm text-gray-300">
@@ -555,7 +555,7 @@ export default function InstitutionGuide() {
       <section className="py-20 bg-white/[0.02]">
         <div className="container">
           <div className="section-header">
-            <div className="section-label">AI 매칭</div>
+            <div className="section-label">AI 간병인 추천</div>
             <h2>당신의 가족을 위한 최적의 파트너</h2>
             <p>데이터를 기반으로 전문성과 인성을 모두 갖춘 간병인을 연결합니다. (아래는 예시 프로필입니다)</p>
           </div>

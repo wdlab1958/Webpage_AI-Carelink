@@ -59,7 +59,7 @@ export default function DashboardPreview() {
                 </div>
 
                 <div className="flex-1 glass p-6 border-white/5">
-                    <h4 className="font-bold mb-6">신규 매칭 알림</h4>
+                    <h4 className="font-bold mb-6">신규 연결 알림</h4>
                     <div className="space-y-4">
                         <NotificationItem name="김*수 환자" service="재활 보조" time="방금 전" />
                         <NotificationItem name="박*자 환자" service="치매 케어" time="12분 전" />

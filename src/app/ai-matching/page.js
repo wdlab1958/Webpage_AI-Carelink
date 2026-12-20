@@ -16,7 +16,7 @@ export default function AiMatching() {
 
     const CAREGIVER_STEPS = [
         { id: 1, title: "프로필 등록", desc: "경력과 근무 가능 지역을 설정합니다.", icon: FileText, color: "bg-green-500" },
-        { id: 2, title: "매칭 수락", desc: "조건에 맞는 일감을 추천받고 선택합니다.", icon: CheckCircle, color: "bg-blue-500" },
+        { id: 2, title: "공고 지원", desc: "조건에 맞는 공고를 추천받고 직접 지원합니다.", icon: CheckCircle, color: "bg-blue-500" },
         { id: 3, title: "간병비는 직접", desc: "보호자와 연결되면 금액과 지급 방법을 직접 정합니다. 소개 요금은 없습니다.", icon: ShoppingBag, color: "bg-amber-500" },
     ];
 
@@ -97,7 +97,7 @@ export default function AiMatching() {
                         <BenefitCard
                             title="환자 & 보호자"
                             items={[
-                                "검증된 간병인 매칭 성공률 98%",
+                                "자격·경력 확인 표시가 있는 간병인 프로필",
                                 "실시간 스마트 리포트로 안심 케어",
                                 "AI가 알아서 챙겨주는 맞춤형 용구 추천"
                             ]}
@@ -107,9 +107,9 @@ export default function AiMatching() {
                         <BenefitCard
                             title="간병인"
                             items={[
-                                "성향이 맞는 환자 매칭으로 업무 피로도 감소",
+                                "희망 조건에 맞는 공고 추천으로 일감 찾는 시간 단축",
                                 "AI 음성인식 자동 리포팅으로 업무 간소화",
-                                "체계적인 평점 관리로 소득 증대 기회"
+                                "리뷰와 경력이 프로필에 쌓여 신뢰도 향상"
                             ]}
                             icon={Smartphone}
                             color="green"
@@ -178,11 +178,11 @@ export default function AiMatching() {
                             {/* Right: Steps List */}
                             <div className="space-y-6">
                                 {[
-                                    { id: 1, role: "[환자/보호자]", text: "대시보드에서 특정 시간(서비스 슬롯)에 간병 매칭을 요청합니다.", color: "bg-rose-500" },
-                                    { id: 2, role: "[AI 코어]", text: "요청을 분석하여 최적의 [간병인]에게 알림을 전송합니다.", color: "bg-amber-500" },
-                                    { id: 3, role: "[간병인]", text: "요청을 수락하고, 서비스 시작 시 [병원 관리자]는 케어 현황을 모니터링합니다.", color: "bg-green-500" },
+                                    { id: 1, role: "[환자/보호자]", text: "앱에서 필요한 날짜·시간·장소를 적어 간병인 찾기 요청서를 등록합니다.", color: "bg-rose-500" },
+                                    { id: 2, role: "[AI 코어]", text: "요청 조건에 맞는 [간병인]에게 공고 알림을 보내고, 보호자에게는 지원자 추천을 보여 줍니다.", color: "bg-amber-500" },
+                                    { id: 3, role: "[간병인]", text: "공고에 지원하고, 보호자가 한 명을 고르면 서로 연락처가 연결됩니다. 금액과 지급 방법은 두 사람이 직접 정합니다.", color: "bg-green-500" },
                                     { id: 4, role: "[AI 코어]", text: "서비스 완료 후, 케어 기록을 정리해 분석 리포트를 생성합니다.", color: "bg-blue-500" },
-                                    { id: 5, role: "[플랫폼 관리자]", text: "이 모든 과정의 데이터와 흐름을 실시간으로 감독합니다.", color: "bg-purple-500" }
+                                    { id: 5, role: "[플랫폼 관리자]", text: "회원 확인, 신고 접수 등 서비스 운영을 관리합니다. 간병비는 받거나 보관하지 않습니다.", color: "bg-purple-500" }
                                 ].map((step) => (
                                     <div key={step.id} className="flex gap-4 p-4 rounded-xl hover:bg-white/5 transition-colors group">
                                         <div className={`w-8 h-8 rounded-full ${step.color} flex items-center justify-center font-bold text-white shrink-0 mt-1 shadow-lg`}>
@@ -372,7 +372,7 @@ function SystemDiagram() {
 
             {/* Nodes (Positioned via CSS using same COORDS) */}
             <Node2 pos={COORDS.center} icon={Brain} label="AI 코어" sub="중앙 제어" size="large" color="purple" />
-            <Node2 pos={COORDS.patient} icon={Heart} label="환자/보호자" sub="매칭 요청" color="rose" />
+            <Node2 pos={COORDS.patient} icon={Heart} label="환자/보호자" sub="간병인 찾기 요청" color="rose" />
             <Node2 pos={COORDS.caregiver} icon={Smartphone} label="간병인" sub="수락 및 케어" color="amber" />
             <Node2 pos={COORDS.hospital} icon={Building2} label="병원 관리자" sub="모니터링" color="blue" />
             <Node2 pos={COORDS.platform} icon={Monitor} label="플랫폼 Admin" sub="전체 관리" color="slate" />
