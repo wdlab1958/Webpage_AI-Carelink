@@ -115,7 +115,7 @@ export default function ServiceIntro() {
             </h1>
             <p className="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto leading-relaxed">
               AI CareLink는 환자·보호자, 간병인, 요양기관을 하나로 연결하는{' '}
-              <span className="text-white font-semibold">AI 기반 통합 간병 매칭 플랫폼</span>입니다.
+              <span className="text-white font-semibold">AI 기반 요양·간병 정보 플랫폼</span>입니다.
               2027년 정부 시범사업 200개 병원과 함께합니다.
             </p>
           </motion.div>

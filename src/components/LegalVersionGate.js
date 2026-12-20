@@ -38,7 +38,11 @@ function Gate({ noun, meta, previous, current, interimNote }) {
     ? { version: resolveLegalVersion({ requested, hasPrevious, now, meta }), effective: isEffective(now, meta.effectiveAt) }
     : { version: hasPrevious ? previous.version : meta.version, effective: false };
 
-  const link = (version, label) => <Link href={{ pathname, query: { version } }} className="underline font-semibold hover:opacity-80">{label}</Link>;
+  // current.href(고정 주소)가 있으면 개정본 링크는 그 주소로 — 정적 HTML·외부 공유에서도 같은 본문이 열린다.
+  const link = (version, label) => {
+    const href = version === meta.version && current.href ? current.href : { pathname, query: { version } };
+    return <Link href={href} className="underline font-semibold hover:opacity-80">{label}</Link>;
+  };
   const showingCurrent = state.version === meta.version;
   let notice = null;
   if (!showingCurrent) {

@@ -150,12 +150,25 @@ export default function TermsV1Page({ embedded = false, notice = null } = {}) {
             </div>
 
             {notice}
+            {/* 개정 약관·운영 변경 안내 — 브라우저 실행 여부와 관계없이 정적 HTML 에 포함(심사자·검색 노출용, 2026-12-20) */}
+            <div role="note" className="mb-6 rounded-2xl border border-amber-400/40 bg-amber-500/10 p-5 text-sm leading-relaxed text-amber-100 break-keep">
+              <p className="font-semibold text-amber-50">개정 이용약관 v{LEGAL_CURRENT_VERSION} 공고 · 서비스 운영 변경 안내</p>
+              <p className="mt-2">
+                개정 이용약관(v{LEGAL_CURRENT_VERSION})이 {LEGAL_ANNOUNCED_AT}에 공고되었고 {LEGAL_EFFECTIVE_AT}부터 시행됩니다.{' '}
+                <Link href="/terms/v2.0" className="font-semibold underline hover:opacity-80">개정 약관 v{LEGAL_CURRENT_VERSION} 전문 보기</Link>
+              </p>
+              <p className="mt-2">
+                2026년 12월 16일 서비스 개편으로 회사는 아래 v1.0 약관 중 간병비 결제·보관·지급(제2조 ①의 정산 관리, 제4조 ① 5호 &lsquo;급여 정산 및 계약 관리 서비스&rsquo;)을 더 이상 제공하지 않습니다.
+                현재 서비스는 개정 약관에 적힌 방식대로 요양병원·요양원 정보, 간병인 찾기·연결(무료), 요양용품 정보를 제공하며, 회사가 받는 돈은 보호자 회원의 멤버십 월 이용료뿐입니다.
+                간병비는 보호자 회원이 간병인 회원에게 직접 지급합니다.
+              </p>
+            </div>
             {/* Info Box */}
             <div className="p-6 glass rounded-2xl border border-white/10 mb-8">
               {!embedded && (
                 <p className="text-gray-300 text-sm leading-relaxed">
                   이 페이지는 종전 약관(v1.0)의 보존본입니다. 개정 약관(v{LEGAL_CURRENT_VERSION})은 {LEGAL_ANNOUNCED_AT}에 공고되었고 {LEGAL_EFFECTIVE_AT}부터 시행되며, 시행 전까지는 이 약관이 적용됩니다.{' '}
-                  <Link href={{ pathname: '/terms', query: { version: LEGAL_CURRENT_VERSION } }} className="text-purple-300 underline">개정 약관(v{LEGAL_CURRENT_VERSION}) 보기</Link>
+                  <Link href="/terms/v2.0" className="text-purple-300 underline">개정 약관(v{LEGAL_CURRENT_VERSION}) 보기</Link>
                 </p>
               )}
               <div className="mt-4 flex flex-wrap gap-4 text-xs text-gray-400">
