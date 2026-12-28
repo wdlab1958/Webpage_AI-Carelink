@@ -120,7 +120,7 @@ export default function LegalDocument({ icon: Icon, title, subtitle, notice = nu
               <h2 className="text-lg font-bold mb-4 flex items-center gap-2"><History size={18} className="text-purple-400" /> 개정 이력</h2>
               <table className="w-full text-sm">
                 <thead><tr className="text-gray-200"><th className="text-left border-b border-white/20 py-2 pr-4">버전</th><th className="text-left border-b border-white/20 py-2 pr-4">공고일</th><th className="text-left border-b border-white/20 py-2 pr-4">시행일</th><th className="text-left border-b border-white/20 py-2">주요 내용</th></tr></thead>
-                <tbody>{history.map((h) => <tr key={h.version} className="text-gray-300"><td className="border-b border-white/10 py-2 pr-4">{h.href ? <Link href={h.href} className="text-purple-300 underline">{h.version}</Link> : h.version}</td><td className="border-b border-white/10 py-2 pr-4"><Text>{h.announcedAt || '—'}</Text></td><td className="border-b border-white/10 py-2 pr-4"><Text>{h.effectiveAt}</Text></td><td className="border-b border-white/10 py-2">{h.summary}</td></tr>)}</tbody>
+                <tbody>{history.map((h) => <tr key={`${h.version}-${h.announcedAt}`} className="text-gray-300"><td className="border-b border-white/10 py-2 pr-4">{h.href ? <Link href={h.href} className="text-purple-300 underline">{h.version}</Link> : h.version}</td><td className="border-b border-white/10 py-2 pr-4"><Text>{h.announcedAt || '—'}</Text></td><td className="border-b border-white/10 py-2 pr-4"><Text>{h.effectiveAt}</Text></td><td className="border-b border-white/10 py-2">{h.summary}</td></tr>)}</tbody>
               </table>
               <div className="mt-4">{metaBar}</div>
             </section>

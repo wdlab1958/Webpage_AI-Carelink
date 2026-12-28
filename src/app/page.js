@@ -109,7 +109,7 @@ export default function Home() {
       {/* ═══ 4가지 서비스 (ADR-0001) ═══ */}
       <section className="section">
         <div className="container">
-          <InfoServices intro="시설 찾기, 간병인 찾기, 요양용품 정보는 무료입니다. 더 자세한 시설 정보와 제휴 할인이 필요하면 프리미엄 월정액을 선택하세요." />
+          <InfoServices intro="시설 찾기, 간병인 찾기, 요양용품 정보는 무료입니다. 더 자세한 시설 정보가 필요하면 프리미엄 월정액을 선택하세요." />
         </div>
       </section>
 

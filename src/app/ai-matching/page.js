@@ -9,13 +9,13 @@ export default function AiMatching() {
 
     // Simplified Workflow Data
     const PATIENT_STEPS = [
-        { id: 1, title: "간편 신청", desc: "앱에서 원하는 시간과 장소만 입력하세요.", icon: Smartphone, color: "bg-rose-500" },
+        { id: 1, title: "간편 신청", desc: "필요한 날짜·시간·장소를 적어 요청서를 올립니다.", icon: Smartphone, color: "bg-rose-500" },
         { id: 2, title: "간병인 찾기", desc: "AI 추천을 참고해 조건에 맞는 간병인을 직접 고르고 연결됩니다. 연결은 무료입니다.", icon: Brain, color: "bg-purple-500" },
-        { id: 3, title: "안심 케어", desc: "실시간 리포트를 받으며 마음 편히 요양하세요.", icon: Heart, color: "bg-rose-400" },
+        { id: 3, title: "돌봄 기록 확인", desc: "간병인이 남긴 돌봄 기록을 앱에서 확인합니다. 간병비는 간병인에게 직접 냅니다.", icon: Heart, color: "bg-rose-400" },
     ];
 
     const CAREGIVER_STEPS = [
-        { id: 1, title: "프로필 등록", desc: "경력과 근무 가능 지역을 설정합니다.", icon: FileText, color: "bg-green-500" },
+        { id: 1, title: "프로필 등록", desc: "경력과 원하는 지역·일정·시급을 등록합니다.", icon: FileText, color: "bg-green-500" },
         { id: 2, title: "공고 지원", desc: "조건에 맞는 공고를 추천받고 직접 지원합니다.", icon: CheckCircle, color: "bg-blue-500" },
         { id: 3, title: "간병비는 직접", desc: "보호자와 연결되면 금액과 지급 방법을 직접 정합니다. 소개 요금은 없습니다.", icon: ShoppingBag, color: "bg-amber-500" },
     ];
@@ -36,11 +36,11 @@ export default function AiMatching() {
                     >
                         <h1 className="text-4xl md:text-6xl font-black mb-8 leading-tight">
                             하나의 플랫폼, <br />
-                            <span className="text-gradient-purple">다섯 개의 전문화된 경험</span>
+                            <span className="text-gradient-purple">역할에 맞춘 화면</span>
                         </h1>
                         <p className="text-xl text-gray-400 leading-relaxed max-w-2xl mx-auto">
-                            AI CareLink는 단순한 기능의 합이 아닌, <br className="hidden md:block" />
-                            모든 참여자가 유기적으로 연결되어 더 큰 가치를 만들어내는 살아있는 생태계입니다.
+                            환자·보호자, 간병인, 요양기관이 서로를 찾을 수 있도록 <br className="hidden md:block" />
+                            정보를 제공하고 연결합니다. 비용은 당사자끼리 직접 주고받습니다.
                         </p>
                     </motion.div>
                 </section>
@@ -59,7 +59,7 @@ export default function AiMatching() {
                                 <span className="text-white font-bold text-lg">AI CareLink</span>
                                 <span className="text-purple-300 font-bold text-sm">지능형 코어</span>
                             </motion.div>
-                            <p className="mt-4 text-sm font-medium text-gray-400">AI Matching, 시설 정보, 데이터</p>
+                            <p className="mt-4 text-sm font-medium text-gray-400">간병인 추천, 시설 정보, 돌봄 기록</p>
                         </div>
 
                         {/* Nodes - Left (Caregiver, Patient) */}
@@ -98,8 +98,8 @@ export default function AiMatching() {
                             title="환자 & 보호자"
                             items={[
                                 "자격·경력 확인 표시가 있는 간병인 프로필",
-                                "실시간 스마트 리포트로 안심 케어",
-                                "AI가 알아서 챙겨주는 맞춤형 용구 추천"
+                                "간병인이 남긴 돌봄 기록을 앱에서 확인",
+                                "전국 요양기관 정보와 2027년 요양급여지원 시설 안내"
                             ]}
                             icon={Heart}
                             color="rose"
@@ -107,8 +107,8 @@ export default function AiMatching() {
                         <BenefitCard
                             title="간병인"
                             items={[
-                                "희망 조건에 맞는 공고 추천으로 일감 찾는 시간 단축",
-                                "AI 음성인식 자동 리포팅으로 업무 간소화",
+                                "지역·일정·시급을 등록하면 조건에 맞는 공고 추천",
+                                "소개 요금 없음, 간병비는 보호자에게 직접",
                                 "리뷰와 경력이 프로필에 쌓여 신뢰도 향상"
                             ]}
                             icon={Smartphone}
@@ -117,9 +117,9 @@ export default function AiMatching() {
                         <BenefitCard
                             title="요양/병의원"
                             items={[
-                                "퇴원 환자 연계 관리 시스템 자동화",
-                                "재입원율 예측 및 선제적 대응 가능",
-                                "보호자 컴플레인 70% 감소 솔루션"
+                                "필요한 인원만큼 인력 요청 공고 등록",
+                                "병동별 간병인 배치 현황 확인",
+                                "근무·돌봄 기록을 증빙용 문서로 정리"
                             ]}
                             icon={Building2}
                             color="blue"
@@ -127,9 +127,9 @@ export default function AiMatching() {
                         <BenefitCard
                             title="쇼핑몰 & 제휴사 (준비 중)"
                             items={[
-                                "환자 상태 기반 타겟 마케팅 적중률 상승",
-                                "재구매 시점 자동 알림으로 매출 증대",
-                                "반품률 0%에 도전하는 정확한 제품 추천"
+                                "요양용품 정보 화면에서 제휴 쇼핑몰로 연결",
+                                "유료회원에게 제휴 할인 제공",
+                                "결제·배송·반품은 쇼핑몰이 직접 처리"
                             ]}
                             icon={ShoppingBag}
                             color="amber"
@@ -140,10 +140,10 @@ export default function AiMatching() {
                 {/* Synergy Cycle - Integrated Workflow */}
                 <section className="container py-24 border-t border-white/5">
                     <div className="text-center mb-16">
-                        <h2 className="text-4xl md:text-5xl font-black mb-6">시너지의 완성: 하나의 통합된 케어 사이클</h2>
+                        <h2 className="text-4xl md:text-5xl font-black mb-6">요청부터 돌봄까지, 이렇게 이어집니다</h2>
                         <p className="text-xl text-gray-400">
-                            단순한 기능의 합이 아닌, 모든 참여자가 유기적으로 연결되어 <br className="hidden md:block" />
-                            더 큰 가치를 만들어내는 살아있는 생태계입니다.
+                            회사는 찾기와 연결을 돕고, <br className="hidden md:block" />
+                            금액과 지급은 보호자와 간병인이 직접 정합니다.
                         </p>
                     </div>
 
@@ -181,7 +181,7 @@ export default function AiMatching() {
                                     { id: 1, role: "[환자/보호자]", text: "앱에서 필요한 날짜·시간·장소를 적어 간병인 찾기 요청서를 등록합니다.", color: "bg-rose-500" },
                                     { id: 2, role: "[AI 코어]", text: "요청 조건에 맞는 [간병인]에게 공고 알림을 보내고, 보호자에게는 지원자 추천을 보여 줍니다.", color: "bg-amber-500" },
                                     { id: 3, role: "[간병인]", text: "공고에 지원하고, 보호자가 한 명을 고르면 서로 연락처가 연결됩니다. 금액과 지급 방법은 두 사람이 직접 정합니다.", color: "bg-green-500" },
-                                    { id: 4, role: "[AI 코어]", text: "서비스 완료 후, 케어 기록을 정리해 분석 리포트를 생성합니다.", color: "bg-blue-500" },
+                                    { id: 4, role: "[AI 코어]", text: "서비스가 끝나면 간병인이 남긴 돌봄 기록을 정리해 보여 줍니다.", color: "bg-blue-500" },
                                     { id: 5, role: "[플랫폼 관리자]", text: "회원 확인, 신고 접수 등 서비스 운영을 관리합니다. 간병비는 받거나 보관하지 않습니다.", color: "bg-purple-500" }
                                 ].map((step) => (
                                     <div key={step.id} className="flex gap-4 p-4 rounded-xl hover:bg-white/5 transition-colors group">
@@ -371,9 +371,9 @@ function SystemDiagram() {
             </svg>
 
             {/* Nodes (Positioned via CSS using same COORDS) */}
-            <Node2 pos={COORDS.center} icon={Brain} label="AI 코어" sub="중앙 제어" size="large" color="purple" />
+            <Node2 pos={COORDS.center} icon={Brain} label="AI 코어" sub="추천 · 연결" size="large" color="purple" />
             <Node2 pos={COORDS.patient} icon={Heart} label="환자/보호자" sub="간병인 찾기 요청" color="rose" />
-            <Node2 pos={COORDS.caregiver} icon={Smartphone} label="간병인" sub="수락 및 케어" color="amber" />
+            <Node2 pos={COORDS.caregiver} icon={Smartphone} label="간병인" sub="지원 및 돌봄" color="amber" />
             <Node2 pos={COORDS.hospital} icon={Building2} label="병원 관리자" sub="모니터링" color="blue" />
             <Node2 pos={COORDS.platform} icon={Monitor} label="플랫폼 Admin" sub="전체 관리" color="slate" />
             <Node2 pos={COORDS.mall} icon={ShoppingBag} label="제휴 쇼핑몰" sub="준비 중" color="emerald" size="small" />

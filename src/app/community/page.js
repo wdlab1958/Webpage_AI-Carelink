@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { MessageCircle, User, Star, Heart, Building2, ShoppingBag, Smartphone, Search, ThumbsUp, MessageSquare, X, Calendar } from 'lucide-react';
+import { MessageCircle, User, Star, Heart, Building2, Smartphone, Search, ThumbsUp, MessageSquare, X, Calendar } from 'lucide-react';
 
 // Mock Data Categories
 const CATEGORIES = [
@@ -10,29 +10,24 @@ const CATEGORIES = [
     { id: 'patient', label: '환자/보호자', icon: Heart },
     { id: 'caregiver', label: '간병인', icon: Smartphone },
     { id: 'hospital', label: '요양/병원', icon: Building2 },
-    { id: 'mall', label: '스토어', icon: ShoppingBag },
 ];
 
 const FEATURED_CONTENT = {
     all: [
         { title: "함께 만드는 돌봄 문화", desc: "AI CareLink는 서로 존중하고 배려하는 따뜻한 커뮤니티를 지향합니다.", icon: Star, color: "text-yellow-400" },
-        { title: "이달의 베스트 후기", desc: "11월 베스트 간병 스토리: '어머니의 웃음을 되찾아주셔서 감사합니다'", icon: ThumbsUp, color: "text-blue-400" },
+        { title: "돌봄 이야기 나누기", desc: "보호자와 간병인이 겪은 일을 서로 나누는 곳입니다.", icon: ThumbsUp, color: "text-blue-400" },
     ],
     patient: [
         { title: "안심 케어 가이드", desc: "좋은 간병인을 만나는 법부터 국가지원금 신청까지, 보호자를 위한 필수 정보입니다.", icon: Heart, color: "text-rose-400" },
         { title: "보호자 마음 치유", desc: "간병으로 지친 마음, 여기서 함께 나누고 위로 받으세요.", icon: MessageCircle, color: "text-rose-300" },
     ],
     caregiver: [
-        { title: "간병 노하우 공유", desc: "경력 10년 차 선배가 알려주는 욕창 관리 비법 대공개!", icon: Smartphone, color: "text-green-400" },
-        { title: "권익 보호 센터", desc: "부당한 대우를 받으셨나요? AI CareLink가 든든한 울타리가 되어드립니다.", icon: Star, color: "text-green-300" },
+        { title: "간병 노하우 공유", desc: "식사 돕기, 이동 돕기 같은 현장 경험을 서로 나눕니다.", icon: Smartphone, color: "text-green-400" },
+        { title: "신고와 상담", desc: "부당한 대우를 받으셨다면 고객센터에 신고해 주세요. 사실을 확인하고 관계기관을 안내해 드립니다.", icon: Star, color: "text-green-300" },
     ],
     hospital: [
         { title: "구인 효율화 팁", desc: "인력 요청 공고로 급한 공석을 빠르게 채우는 방법.", icon: Building2, color: "text-blue-400" },
-        { title: "스마트 병동 관리", desc: "IoT 센서와 연동된 AI 리포트로 야간 순찰 업무를 50% 줄여보세요.", icon: ActivityIcon, color: "text-blue-300" },
-    ],
-    mall: [
-        { title: "입점 성공 사례", desc: "맞춤형 추천 알고리즘 덕분에 매출이 200% 상승한 사장님의 이야기.", icon: ShoppingBag, color: "text-amber-400" },
-        { title: "신제품 체험단", desc: "우리 제품을 가장 필요로 하는 환자분들에게 직접 피드백을 받아보세요.", icon: Star, color: "text-amber-300" },
+        { title: "스마트 병동 관리", desc: "병동별 배치 현황과 돌봄 기록을 한 화면에서 확인하는 방법.", icon: ActivityIcon, color: "text-blue-300" },
     ],
 };
 
@@ -44,21 +39,21 @@ const POSTS = [
     { id: 104, category: 'patient', title: "AI 리포트 기능 진짜 편하네요 (캡쳐있음)", author: "스마트케어", likes: 89, comments: 14, tag: "사용후기", date: "2026-01-03", content: "회사에서 일하다가도 알림톡으로 부모님 상태를 바로 확인할 수 있어서 너무 안심됩니다. 혈압이랑 식사량 그래프로 보여주는 게 특히 좋네요." },
     { id: 105, category: 'patient', title: "욕창 방지 매트리스 추천 부탁드립니다", author: "건강최고", likes: 23, comments: 19, tag: "쇼핑정보", date: "2026-01-02", content: "병원에서는 에어 매트리스 쓰라는데 종류가 너무 많아서요. 가성비 좋고 소음 적은 제품 있을까요?" },
     { id: 106, category: 'patient', title: "주말에만 오시는 분 구할 수 있을까요?", author: "직장인", likes: 15, comments: 5, tag: "구인", date: "2026-01-02", content: "평일에는 제가 케어 가능한데 주말 이틀만 도와주실 분이 필요합니다. 연결이 잘 될까요?" },
-    { id: 107, category: 'patient', title: "치매 어르신 배회 감지기 써보신 분?", author: "안전제일", likes: 45, comments: 12, tag: "제품문의", date: "2026-01-01", content: "자꾸 현관문을 열고 나가시려고 해서 걱정입니다. 스토어에 있는 배회 감지기 효과가 어떤가요?" },
-    { id: 108, category: 'patient', title: "간병비 결제 카드 할부 되나요?", author: "경제적부담", likes: 8, comments: 3, tag: "결제", date: "2026-01-01", content: "장기로 이용하려니 비용이 만만치 않은데 카드 무이자 할부 혜택이 있는지 궁금합니다." },
+    { id: 107, category: 'patient', title: "치매 어르신 배회 감지기 써보신 분?", author: "안전제일", likes: 45, comments: 12, tag: "제품문의", date: "2026-01-01", content: "자꾸 현관문을 열고 나가시려고 해서 걱정입니다. 요양용품 정보에서 본 배회 감지기 효과가 어떤가요?" },
+    { id: 108, category: 'patient', title: "간병비는 어떻게 드리나요?", author: "경제적부담", likes: 8, comments: 3, tag: "간병비", date: "2026-01-01", content: "플랫폼에 내는 게 아니라 간병인께 직접 드린다고 들었어요. 다들 날짜와 방법을 어떻게 정하시나요?" },
     { id: 109, category: 'patient', title: "좋은 간병인님 만나서 퇴원합니다!", author: "회복중", likes: 210, comments: 56, tag: "감사", date: "2025-12-31", content: "수술 후 재활이 힘들었는데 선생님 덕분에 예상보다 빨리 퇴원하게 되었어요. 집에서도 계속 부탁드리고 싶네요." },
     { id: 110, category: 'patient', title: "요양병원 vs 요양원 차이가 뭔가요?", author: "선택장애", likes: 28, comments: 10, tag: "정보", date: "2025-12-30", content: "의료 처치가 필요한지 돌봄이 필요한지에 따라 다르다던데 구체적으로 어떤 기준으로 선택해야 할까요?" },
 
     // Caregiver Posts (10+)
     { id: 201, category: 'caregiver', title: "치매 어르신 식사 거부하실 때 저만의 꿀팁 공유합니다", author: "김프로", likes: 89, comments: 23, tag: "노하우", date: "2026-01-04", content: "억지로 드시게 하면 더 거부하시더라고요. 저는 좋아하는 옛날 노래 틀어놓고 리듬 타면서 한 숟가락씩 권해드리는데, 그러면 기분 좋게 드십니다. 그리고 그릇 색깔을 밝은색으로 바꾸는 것도 도움돼요." },
     { id: 202, category: 'caregiver', title: "오늘 환자분 가족분들께 감사 문자를 받았는데 힘이 나네요", author: "스마일케어", likes: 67, comments: 15, tag: "일상", date: "2026-01-04", content: "힘든 하루였는데 '선생님 덕분에 마음 놓고 일합니다'라는 문자를 받고 피로가 싹 가시네요. 이 맛에 간병하나 봅니다." },
-    { id: 203, category: 'caregiver', title: "야간 근무 수당 계산이 안 맞는 것 같아요", author: "밤샘", likes: 12, comments: 8, tag: "노무", date: "2026-01-03", content: "시스템상 자동 정산이라고 들었는데 제가 계산한 거랑 차이가 있네요. 어디서 확인해야 하나요?" },
+    { id: 203, category: 'caregiver', title: "야간 근무 수당 계산이 안 맞는 것 같아요", author: "밤샘", likes: 12, comments: 8, tag: "노무", date: "2026-01-03", content: "보호자님과 직접 정한 금액이랑 제가 계산한 게 차이가 있네요. 앱의 근무 기록을 같이 보면서 여쭤보면 될까요?" },
     { id: 204, category: 'caregiver', title: "남자 환자분 목욕시키기 너무 힘드네요 ㅠㅠ", author: "체력방전", likes: 45, comments: 30, tag: "고충", date: "2026-01-03", content: "체격이 크신 분이라 혼자 하기 버거운데 요령 없을까요? 허리가 너무 아파요." },
-    { id: 205, category: 'caregiver', title: "다음 달부터 간병인 배상책임보험 의무화인가요?", author: "보험문의", likes: 33, comments: 11, tag: "정보", date: "2026-01-02", content: "뉴스에서 본 것 같은데 플랫폼에서 자동으로 가입되는 건지 개인이 들어야 하는 건지 궁금합니다." },
+    { id: 205, category: 'caregiver', title: "다음 달부터 간병인 배상책임보험 의무화인가요?", author: "보험문의", likes: 33, comments: 11, tag: "정보", date: "2026-01-02", content: "뉴스에서 본 것 같은데 개인이 들어야 하는 건지 궁금합니다." },
     { id: 206, category: 'caregiver', title: "환자분이 저를 도둑으로 의심하세요...", author: "억울해", likes: 56, comments: 25, tag: "고민", date: "2026-01-02", content: "치매 증상인 건 알지만 매번 제 가방 뒤지시고 소지품 검사하시니 너무 스트레스 받네요. 보호자님께 말씀드려야 할까요?" },
     { id: 207, category: 'caregiver', title: "추천 목록에 더 잘 뜨려면 어떻게 하나요?", author: "열정맨", likes: 21, comments: 6, tag: "꿀팁", date: "2026-01-01", content: "보호자분들과 좀 더 자주 연결됐으면 좋겠는데 프로필을 어떻게 수정하면 좋을까요? 자격증을 더 따야 할까요?" },
     { id: 208, category: 'caregiver', title: "욕창 드레싱 용품 추천해주세요", author: "약손", likes: 18, comments: 9, tag: "제품", date: "2026-01-01", content: "환자분 피부가 약해서 자극 없는 제품 찾고 있습니다. 폼 드레싱 중에 괜찮은 거 있을까요?" },
-    { id: 209, category: 'caregiver', title: "오늘 복지용구 스토어에서 휠체어 샀는데 좋네요", author: "장비빨", likes: 14, comments: 4, tag: "후기", date: "2026-01-01", content: "가볍고 접기도 편해서 차에 싣기 좋습니다. 할인 쿠폰 써서 싸게 샀어요." },
+    { id: 209, category: 'caregiver', title: "접이식 휠체어 써 보니 좋네요", author: "장비빨", likes: 14, comments: 4, tag: "후기", date: "2026-01-01", content: "가볍고 접기도 편해서 차에 싣기 좋습니다. 요양용품 정보에서 무게를 비교해 보고 골랐어요." },
     { id: 210, category: 'caregiver', title: "간병인 협회 교육 다녀왔습니다", author: "배움의길", likes: 29, comments: 7, tag: "교육", date: "2025-12-31", content: "최신 케어 기술 배우고 왔는데 도움 많이 되네요. 시간 되시는 분들 꼭 다녀오세요." },
 
     // Hospital Posts (10+)
@@ -72,18 +67,6 @@ const POSTS = [
     { id: 308, category: 'hospital', title: "의료 폐기물 처리 업체 추천 부탁드려요", author: "총무", likes: 9, comments: 4, tag: "질문", date: "2026-01-01", content: "기존 업체가 가격을 너무 올려서 바꿔보려 합니다. 성실하고 가격 합리적인 곳 아시나요?" },
     { id: 309, category: 'hospital', title: "병원 홍보 영상 만들었는데 봐주세요", author: "홍보팀", likes: 67, comments: 21, tag: "홍보", date: "2025-12-31", content: "따뜻한 병원 이미지를 강조해봤습니다. 피드백 환영합니다!" },
     { id: 310, category: 'hospital', title: "신규 간호사 채용 공고 올렸습니다", author: "간호부", likes: 23, comments: 5, tag: "구인", date: "2025-12-30", content: "가족 같은 분위기에서 함께 성장하실 선생님 모십니다. 많은 지원 부탁드려요." },
-
-    // Mall/Store Posts (10+)
-    { id: 401, category: 'mall', title: "[공동구매] 욕창 방지 매트리스 30% 할인 (선착순 50명)", author: "건강지킴이", likes: 230, comments: 89, tag: "이벤트", date: "2026-01-04", content: "제조사와 직거래로 단가를 확 낮췄습니다. 프리미엄 에어셀 기술이 적용된 모델입니다. 댓글로 신청해주세요!" },
-    { id: 402, category: 'mall', title: "성인용 기저귀 샘플 신청하세요", author: "안심케어", likes: 156, comments: 200, tag: "무료나눔", date: "2026-01-04", content: "피부 트러블 걱정되시는 분들을 위해 샘플 팩 무료로 보내드립니다. 배송비만 부담하세요." },
-    { id: 403, category: 'mall', title: "입점 3개월 만에 매출 1억 달성 노하우", author: "대박사장", likes: 112, comments: 45, tag: "성공스토리", date: "2026-01-03", content: "AI 추천 광고 덕분에 타겟 고객에게 정확히 노출된 게 컸습니다. 상품 상세페이지 꿀팁도 공유할게요." },
-    { id: 404, category: 'mall', title: "휠체어 대여 서비스 시작했습니다", author: "편한발", likes: 45, comments: 12, tag: "신규서비스", date: "2026-01-03", content: "단기간만 필요하신 분들을 위해 렌탈 서비스를 런칭했습니다. 많은 이용 부탁드립니다." },
-    { id: 405, category: 'mall', title: "고객님들의 솔직한 리뷰를 기다립니다", author: "정직판매", likes: 23, comments: 8, tag: "이벤트", date: "2026-01-02", content: "포토 리뷰 남겨주시는 모든 분께 포인트 5,000원 적립해드립니다." },
-    { id: 406, category: 'mall', title: "지팡이 길이는 어떻게 맞춰야 하나요?", author: "실버용품", likes: 18, comments: 6, tag: "정보", date: "2026-01-02", content: "어르신 키에 딱 맞는 지팡이 길이 조절법, 영상으로 확인하세요." },
-    { id: 407, category: 'mall', title: "배송 지연 공지하니다 (폭설 관련)", author: "배송팀", likes: 56, comments: 0, tag: "공지", date: "2026-01-01", content: "강원 산간 지역 폭설로 인해 배송이 1-2일 지연될 수 있습니다. 널리 양해 부탁드립니다." },
-    { id: 408, category: 'mall', title: "실버카 신형 모델 입고되었습니다", author: "효도선물", likes: 34, comments: 11, tag: "신상품", date: "2026-01-01", content: "브레이크 기능이 강화되고 디자인이 더 세련되어졌습니다. 부모님 선물로 강력 추천합니다." },
-    { id: 409, category: 'mall', title: "반품/교환 규정 안내", author: "고객센터", likes: 12, comments: 0, tag: "공지", date: "2025-12-31", content: "개봉 후에는 반품이 불가하니 신중하게 구매 부탁드립니다. 상세 내용은 공지사항을 확인해주세요." },
-    { id: 410, category: 'mall', title: "파트너사 모집합니다 (제조/도매)", author: "MD팀", likes: 45, comments: 15, tag: "제휴", date: "2025-12-30", content: "우수한 품질의 복지용구를 제조하시는 사장님들의 연락을 기다립니다. 입점 수수료 혜택 드려요." },
 ];
 
 function ActivityIcon(props) {
@@ -284,8 +267,8 @@ export default function Community() {
                             <span className="text-gradient-purple">함께 성장합니다</span>
                         </h1>
                         <p className="text-xl text-gray-400">
-                            환자, 간병인, 병원, 그리고 스토어까지. <br />
-                            서로의 경험을 공유하며 더 나은 돌봄 문화를 만들어가는 공간입니다.
+                            환자와 보호자, 간병인, 요양기관이 <br />
+                            서로의 경험을 나누며 더 나은 돌봄 문화를 만들어가는 공간입니다.
                         </p>
                     </motion.div>
                 </section>

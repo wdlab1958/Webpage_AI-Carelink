@@ -79,7 +79,7 @@ const personas = [
     emoji: '🤲',
     title: '전문 간병인',
     subtitle: '나에게 맞는 환자와 연결되기',
-    desc: '희망 근무 시간, 전문 분야, 지역을 등록하면 AI가 조건에 맞는 공고를 추천합니다. 근무 기록과 경력 관리를 앱 하나로. 간병비는 보호자(또는 기관)에게 직접 받습니다.',
+    desc: '원하는 지역, 일정, 시급과 전문 분야를 등록하면 AI가 조건에 맞는 공고를 추천합니다. 근무 기록과 경력 관리를 앱 하나로. 간병비는 보호자(또는 기관)에게 직접 받습니다.',
     benefits: ['희망 조건 기반 공고 추천', '근무시간 자동 기록', '소개 요금 없음 · 간병비는 직접'],
     colorClass: 'border-emerald-500/30',
     bgClass: 'bg-emerald-500/10',
@@ -92,8 +92,8 @@ const personas = [
     emoji: '🏥',
     title: '요양병원 · 요양기관',
     subtitle: '간병 급여화 시대의 병원 운영',
-    desc: '병동별 간병인 배치 현황, 근무·교대 기록, 서비스 제공 기록을 하나의 대시보드에서. 급여화·시범사업이 요구하는 인력 검증과 청구 증빙 서류를 자동 생성합니다.',
-    benefits: ['실시간 병동별 간병 현황 대시보드', '청구 · 증빙 서류 자동 생성', 'EMR · FHIR 연동, 인력 배치 최적화 AI'],
+    desc: '병동별 간병인 배치 현황, 근무·교대 기록, 서비스 제공 기록을 하나의 대시보드에서. 인력 현황과 근무·돌봄 기록을 증빙용 문서로 정리합니다. 급여 지급과 요양급여 청구는 기관이 직접 합니다.',
+    benefits: ['실시간 병동별 간병 현황 대시보드', '근무 · 돌봄 기록 증빙 문서 정리', 'EMR · FHIR 연동, 인력 배치 최적화 AI'],
     colorClass: 'border-blue-500/30',
     bgClass: 'bg-blue-500/10',
     textClass: 'text-blue-400',
@@ -104,7 +104,7 @@ const personas = [
 
 const domains = [
   { icon: Settings, title: '플랫폼 관리자', desc: '회원·기관 승인, 멤버십·감사 로그, 운영 모니터링', color: 'text-purple-400', to: APP_PATHS.admin },
-  { icon: Building2, title: '요양병원', desc: '병동 간병 관제, EMR·FHIR 연동, 청구 증빙', color: 'text-blue-400', to: APP_PATHS.hospital },
+  { icon: Building2, title: '요양병원', desc: '병동 간병 관제, EMR·FHIR 연동, 증빙 문서', color: 'text-blue-400', to: APP_PATHS.hospital },
   { icon: HandHeart, title: '간병인', desc: '공고 지원, 근무 기록, 경력 관리', color: 'text-emerald-400', to: APP_PATHS.caregiver },
   { icon: Users, title: '환자 · 보호자', desc: '간병인 찾기, 케어 리포트, 병원동행 예약', color: 'text-rose-400', to: APP_PATHS.patient },
 ];
@@ -157,8 +157,8 @@ const features = [
   { icon: <MapPin className="text-amber-400 w-6 h-6" />, title: '실시간 위치 · 메시징', desc: '간병인 위치 공유, 긴급호출, 보호자-간병인-병원 3자 메시징.' },
   { icon: <Stethoscope className="text-rose-400 w-6 h-6" />, title: 'EMR · FHIR 통합', desc: 'HL7 FHIR 기반 병원 EMR 연동으로 환자 상태 · 처방 정보를 간병 현장에 안전하게 전달.' },
   { icon: <Users className="text-emerald-400 w-6 h-6" />, title: '병원동행 서비스', desc: '외래 진료 동행 예약 · 배정 · 기록. 거동이 불편한 어르신의 통원을 함께합니다.' },
-  { icon: <Lock className="text-purple-400 w-6 h-6" />, title: '보안 · 컴플라이언스', desc: '건강정보 AES-256 암호화, 민감정보 별도 동의, AI 기본법 · 의료법 · 개인정보보호법 준수.' },
-  { icon: <FileCheck className="text-teal-400 w-6 h-6" />, title: '급여화 청구 증빙', desc: '간병인력 검증 · 근무시간 · 서비스 제공 기록을 급여 청구 증빙 형식으로 자동 생성.' },
+  { icon: <Lock className="text-purple-400 w-6 h-6" />, title: '보안 · 컴플라이언스', desc: '건강정보 AES-256 암호화, 민감정보 별도 동의, AI 사용 사전 고지, 접근 기록 보관.' },
+  { icon: <FileCheck className="text-teal-400 w-6 h-6" />, title: '급여화 대비 증빙 문서', desc: '간병인력 · 근무시간 · 서비스 제공 기록을 증빙용 문서로 정리. 청구는 기관이 직접 합니다.' },
   { icon: <Zap className="text-blue-400 w-6 h-6" />, title: '실시간 알림', desc: '앱 푸시 · SMS로 긴급 상황, 지원·연결 결과, 일정 변경을 즉시 전달.' },
 ];
 
@@ -216,7 +216,7 @@ export default function InstitutionGuide() {
             <motion.p variants={fadeUp} className="text-lg md:text-xl text-gray-400 mb-12 max-w-3xl mx-auto leading-relaxed">
               기관 포털에서 <span className="text-white font-semibold">인력 요청 · 배치 현황 · 동행 요청 · 증빙·청구</span>를 한 화면에서 처리합니다.{' '}
               <br className="hidden md:block" />
-              요청 1건이 필요한 인원수만큼 공고가 되어 간병인이 지원하고, 끝난 배치는 급여 청구 증빙으로 출력됩니다. 기술 상세(EMR·FHIR 연동, 보훈공단 실증)는 아래에서 확인하세요.
+              요청 1건이 필요한 인원수만큼 공고가 되어 간병인이 지원하고, 끝난 배치는 증빙용 문서로 출력합니다. 기술 상세(EMR·FHIR 연동, 보훈공단 실증)는 아래에서 확인하세요.
             </motion.p>
 
             {/* Stats */}
@@ -461,7 +461,7 @@ export default function InstitutionGuide() {
               <span className="text-purple-400 font-bold">AI CareLink</span>는 급여화가 요구하는{' '}
               <span className="text-teal-400 font-semibold">간병인력 검증 · 표준교육 이수 관리</span>,{' '}
               <span className="text-blue-400 font-semibold">근무·교대·서비스 제공 기록</span>,{' '}
-              <span className="text-amber-400 font-semibold">청구 증빙 자동 생성</span>을 하나의 플랫폼으로 제공합니다.
+              <span className="text-amber-400 font-semibold">증빙 문서 정리</span>을 하나의 플랫폼으로 제공합니다.
             </p>
             <Link href="/pilot-2026" className="btn btn-primary">
               제도 요건과 대응 기능 자세히 보기 <ArrowRight size={18} />
@@ -517,7 +517,7 @@ export default function InstitutionGuide() {
         <div className="container">
           <div className="section-header">
             <div className="section-label">핵심 기능</div>
-            <h2>돌봄의 모든 순간을 책임지는 기술</h2>
+            <h2>돌봄을 돕는 기능</h2>
           </div>
 
           <div className="feature-grid">
@@ -556,8 +556,8 @@ export default function InstitutionGuide() {
         <div className="container">
           <div className="section-header">
             <div className="section-label">AI 간병인 추천</div>
-            <h2>당신의 가족을 위한 최적의 파트너</h2>
-            <p>데이터를 기반으로 전문성과 인성을 모두 갖춘 간병인을 연결합니다. (아래는 예시 프로필입니다)</p>
+            <h2>조건에 맞는 간병인을 비교해 고르세요</h2>
+            <p>등록된 지역·일정·시급과 경력을 비교해 보호자가 직접 고릅니다. (아래는 예시 프로필입니다)</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
@@ -575,8 +575,8 @@ export default function InstitutionGuide() {
         <div className="container">
           <div className="section-header">
             <div className="section-label">기관용 솔루션</div>
-            <h2>전문 기관을 위한 통합 관제 시스템</h2>
-            <p>병동별 간병 현황과 인력 배치를 한눈에. 보호자 앱에는 매일 케어 리포트가 자동으로 전달됩니다.</p>
+            <h2>요양기관을 위한 현황 화면</h2>
+            <p>병동별 간병 현황과 인력 배치를 한눈에 봅니다. (아래는 예시 화면입니다)</p>
           </div>
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
             <div className="lg:col-span-2">

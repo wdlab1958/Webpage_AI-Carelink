@@ -17,15 +17,15 @@ import { APP_PATHS } from '@/lib/hosts';
    ═══════════════════════════════════════════════════════════════════════════ */
 
 // ADR-0001: 회사는 간병비·입원비·물품 대금을 받거나 보관하거나 지급하지 않는다. 회사가 받는 돈은 프리미엄 월정액뿐.
-// 월정액 등급·금액은 G3 확정 전이므로 이 페이지에 숫자를 쓰지 않고 앱 요금 안내(/pricing)로 보낸다. TODO(ADR-0001:G3)
+// 월정액 금액은 이 페이지에 쓰지 않고 앱 요금 안내(/pricing) 한 곳에서만 관리한다.
 const freeItems = [
-  ['요양병원·요양원 정보', '시설 검색, 2027년 요양급여지원 시설 정보', '입원·입소 비용은 시설에 직접'],
-  ['간병인 찾기 · 병원동행', '요청서 등록, 지원자 비교, AI 추천, 연락처 연결', '간병비는 보호자와 간병인이 직접'],
-  ['요양용품 정보', '상품 정보 비교, 제휴 쇼핑몰 바로가기', '결제와 배송은 쇼핑몰에서 직접'],
+  ['요양병원·요양원 정보', '전국 시설 검색, 2027년 요양급여지원 시설 정보', '입원·입소 비용은 시설에 직접'],
+  ['간병인 찾기 · 병원동행', '간병인이 등록한 지역·일정·시급 확인, 요청서 등록, AI 추천, 연락처 연결', '간병비는 보호자와 간병인이 직접'],
+  ['요양용품 정보', '상품 정보 비교 (제휴 쇼핑몰 연결은 준비 중)', '회사는 판매하지 않음'],
 ];
 const premiumBenefits = [
   '요양급여지원 시설 상세 정보와 시설 비교',
-  '제휴 요양기관 · 제휴 쇼핑몰 할인 혜택(할인 코드)',
+  '제휴 쇼핑몰 · 제휴 요양기관 할인 혜택 (제휴처 확보 후 제공, 현재 준비 중)',
   '그 밖의 등급별 혜택은 요금 안내에서 확인',
 ];
 
@@ -38,10 +38,10 @@ const personaDetails = [
     intro: 'AI CareLink는 환자의 건강 상태, 필요 돌봄 수준, 위치, 예산을 AI로 분석해 조건에 맞는 간병인을 추천하고, 보호자가 직접 골라 연결됩니다. 연결은 무료입니다.',
     features: [
       { icon: <Brain size={20} />, title: 'AI 간병인 추천', desc: '환자의 ADL(일상생활 수행능력), 질환 이력, 희망 조건을 분석해 조건에 맞는 간병인 후보를 추천합니다. 최종 선택은 보호자가 합니다.' },
-      { icon: <Activity size={20} />, title: '실시간 건강 리포트', desc: '식사량, 복약, 바이탈 사인, 감정 상태까지 — 매일 저녁 자연어로 요약된 케어 리포트를 받아보세요.' },
+      { icon: <Activity size={20} />, title: '돌봄 기록 확인', desc: '간병인이 식사, 복약, 바이탈 등 돌봄 기록을 적으면 보호자가 앱에서 바로 확인할 수 있습니다.' },
       { icon: <Wallet size={20} />, title: '간병비 부담 경감', desc: '2027년 간병비 급여화 대상 병원에서는 본인부담이 30% 안팎으로 줄어듭니다. 대상 시설 정보와 예상 부담을 안내해 드립니다.' }
     ],
-    steps: ['간단한 환자 정보 등록', 'AI가 최적의 간병인 추천', '간병인 프로필 확인 후 선택', '실시간 케어 모니터링'],
+    steps: ['간단한 환자 정보 등록', '조건에 맞는 간병인 추천', '간병인 프로필 확인 후 선택', '돌봄 기록 확인'],
     color: 'rose',
     cta: '간병인 찾기',
     ctaTo: APP_PATHS.patientMobile
@@ -51,13 +51,13 @@ const personaDetails = [
     emoji: '🤲',
     title: '전문 간병인',
     question: '내 전문성에 맞는 환자와 연결되고 싶으신가요?',
-    intro: '희망 근무 조건을 등록하면 AI가 당신의 경력·전문 분야·위치에 꼭 맞는 일감을 추천합니다. 간병비는 보호자에게 직접 받고, 소개 요금은 없습니다.',
+    intro: '원하는 지역·일정·시급을 등록해 두면 조건에 맞는 일감을 추천받고, 보호자가 이 조건을 보고 간병을 의뢰합니다. 간병비는 보호자에게 직접 받고, 소개 요금은 없습니다.',
     features: [
-      { icon: <Sparkles size={20} />, title: '조건 기반 공고 추천', desc: '근무 가능 시간, 전문 케어 분야, 희망 지역을 설정하면 AI가 조건에 맞는 공고를 추천합니다.' },
+      { icon: <Sparkles size={20} />, title: '조건 기반 공고 추천', desc: '희망 지역, 근무 가능 일정, 희망 시급, 잘하는 돌봄을 등록하면 AI가 조건에 맞는 공고를 추천합니다.' },
       { icon: <Wallet size={20} />, title: '간병비는 직접', desc: '금액과 지급 방법은 보호자와 직접 정합니다. AI케어링크는 간병비에서 수수료를 떼지 않고, 소개 요금도 받지 않습니다.' },
       { icon: <BadgeCheck size={20} />, title: '경력 관리 · 평판', desc: '케어 이력이 자동 기록되고, 환자/보호자의 리뷰가 프로필에 반영되어 보호자의 선택에 도움이 됩니다.' }
     ],
-    steps: ['프로필 · 경력 등록', '희망 근무 조건 설정', '일감 지원 · 보호자와 연결', '케어 수행 · 간병비는 직접'],
+    steps: ['프로필 · 경력 등록', '지역 · 일정 · 시급 등록', '일감 지원 · 보호자와 연결', '케어 수행 · 간병비는 직접'],
     color: 'emerald',
     cta: '간병인 등록하기',
     ctaTo: APP_PATHS.caregiverMobile
@@ -67,13 +67,13 @@ const personaDetails = [
     emoji: '🏥',
     title: '요양기관 담당자',
     question: '병원·요양원의 간병 관리를 효율화하고 싶으신가요?',
-    intro: '병동별 간병인 배치부터 근무 시간 관리, 정부 시범사업 증빙 서류까지 — 하나의 대시보드에서 모든 간병 업무를 통합 관리합니다.',
+    intro: '병동별 간병인 배치부터 근무 시간 관리, 증빙에 쓸 근무 기록까지 하나의 대시보드에서 관리합니다.',
     features: [
       { icon: <Building2 size={20} />, title: '통합 관제 대시보드', desc: '병동별·환자별 간병인 배치 현황, 근무 시간, 긴급 호출을 실시간으로 모니터링합니다.' },
-      { icon: <FileCheck size={20} />, title: '정부 증빙 자동 생성', desc: '2026년 간병비 급여화 시범사업에 필요한 근무 일지, 급여 명세, 인력 검증 서류가 자동 생성됩니다.' },
+      { icon: <FileCheck size={20} />, title: '증빙용 기록 정리', desc: '근무 일지, 서비스 제공 내역, 인력 현황을 문서로 정리합니다. 급여 지급과 요양급여 청구는 기관이 직접 합니다.' },
       { icon: <TrendingUp size={20} />, title: '인력 배치 최적화 AI', desc: '환자 중증도, 간병인 전문성, 근무 시간을 종합 분석해 병동별 최적 인력 배치를 추천합니다.' }
     ],
-    steps: ['기관 정보 등록', '병동 · 환자 현황 입력', 'AI 배치 최적화 알림 수신', '증빙 서류 자동 생성'],
+    steps: ['기관 정보 등록', '병동 · 환자 현황 입력', 'AI 배치 최적화 알림 수신', '근무 · 돌봄 기록 문서 정리'],
     color: 'blue',
     cta: '기관 등록 문의',
     ctaTo: APP_PATHS.hospital
@@ -81,10 +81,10 @@ const personaDetails = [
 ];
 
 const complianceItems = [
-  { icon: <Shield size={20} />, label: '인공지능 기본법 준수', desc: '2026.1.22 시행 · 고영향 AI 위험관리체계 구축' },
-  { icon: <Lock size={20} />, label: '개인정보보호법 완전 준수', desc: '건강정보 AES-256 암호화 · 민감정보 별도 동의' },
+  { icon: <Shield size={20} />, label: '인공지능 기본법 대응', desc: '2026.1.22 시행 · AI 사용 사전 고지 · 최종 선택은 사람' },
+  { icon: <Lock size={20} />, label: '개인정보 보호', desc: '건강정보 AES-256 암호화 · 민감정보 별도 동의' },
   { icon: <Globe size={20} />, label: 'KWCAG 2.2 접근성', desc: '노인 친화적 UI · 고대비 모드 · 큰 글씨 옵션' },
-  { icon: <BadgeCheck size={20} />, label: 'ISO 27001 추진', desc: '정보보안 관리체계 · 정기 보안 감사' }
+  { icon: <BadgeCheck size={20} />, label: 'ISO 27001 추진', desc: '정보보안 관리체계 인증 준비' }
 ];
 
 /* ═══════════════════════════════════════════════════════════════════════════ */
@@ -116,15 +116,15 @@ export default function ServiceIntro() {
             <p className="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto leading-relaxed">
               AI CareLink는 환자·보호자, 간병인, 요양기관을 하나로 연결하는{' '}
               <span className="text-white font-semibold">AI 기반 요양·간병 정보 플랫폼</span>입니다.
-              2027년 정부 시범사업 200개 병원과 함께합니다.
+              회사는 정보를 제공하고 연결할 뿐, 간병비·입원비·물품 대금에는 관여하지 않습니다.
             </p>
           </motion.div>
         </div>
       </section>
 
       {/* ═══════════════════════════════════════════════════════════
-         STRUCTURE — 서비스 개념도 v2.0 (ADR-0001 정보 제공 모델, 약관 v2.0 2026-12-16 공고)
-         원본: AiCarelink 저장소 docs/AI CareLink 서비스 개념도_v2.0.html
+         STRUCTURE — 서비스 개념도 v2.1 (ADR-0001 정보 제공 모델, 약관 v2.0 2026-12-16 공고)
+         원본: AiCarelink 저장소 docs/AI CareLink 서비스 개념도_v2.1.html
          ═══════════════════════════════════════════════════════════ */}
       <section className="section-sm" id="structure">
         <div className="container">
@@ -134,7 +134,7 @@ export default function ServiceIntro() {
             <p>요양 정보와 간병인 찾기를 제공하고, 간병비는 보호자와 간병인이 직접 주고받습니다. 회사가 받는 돈은 유료 멤버십 월 이용료뿐입니다.</p>
           </div>
           <motion.a
-            href="/images/service-concept-v2.png"
+            href="/images/service-concept-v2.1.png"
             target="_blank"
             rel="noopener noreferrer"
             initial={{ opacity: 0, y: 20 }}
@@ -143,8 +143,8 @@ export default function ServiceIntro() {
             className="block rounded-2xl border border-white/10 overflow-hidden glass hover:border-white/30 transition-colors"
           >
             <Image
-              src="/images/service-concept-v2.webp"
-              alt="AI CareLink 서비스 개념도: 이용자 접점(보호자·간병인·기관 앱), 외부 연계망(멤버십 정기결제·알림·요양기관 정보·판매처·AI), 플랫폼 프로세스(시설·급여 정보, 요청서, AI 추천·지원, 선택·연결, 돌봄 수행, 보호자가 간병인에게 직접 지급), 결과 제공 채널"
+              src="/images/service-concept-v2.1.webp"
+              alt="AI CareLink 서비스 개념도: 이용자 접점(보호자·간병인·기관 앱), 외부 연계망(멤버십 정기결제·알림·요양기관 정보·제휴 쇼핑몰(준비 중)·AI), 플랫폼 프로세스(시설·급여 정보, 요청서, AI 추천·지원, 선택·연결, 돌봄 수행, 보호자가 간병인에게 직접 지급), 결과 제공 채널"
               width={2576}
               height={1450}
               sizes="(max-width: 1280px) 100vw, 1200px"
@@ -152,7 +152,7 @@ export default function ServiceIntro() {
             />
           </motion.a>
           <p className="text-center text-sm text-gray-500 mt-3">
-            이미지를 누르면 원본 크기로 볼 수 있습니다 · 2026-12-16 기준
+            이미지를 누르면 원본 크기로 볼 수 있습니다 · 2026-12-29 기준
           </p>
         </div>
       </section>
@@ -263,8 +263,8 @@ export default function ServiceIntro() {
               </p>
               <ul className="space-y-4">
                 {[
-                  { label: '정서적 유대감', desc: 'AI가 환자의 감정과 선호를 이해하고 존중합니다' },
-                  { label: '빈틈없는 안전망', desc: '실시간 바이탈 모니터링과 긴급 알림 시스템' },
+                  { label: '정서적 유대감', desc: '환자의 상태와 바라는 점을 요청서에 담아 맞는 분을 찾습니다' },
+                  { label: '함께 보는 기록', desc: '돌봄 기록 공유와 긴급호출 알림' },
                   { label: '개인화된 존중', desc: '모든 환자는 다릅니다. 맞춤형 케어가 답입니다' }
                 ].map((item, i) => (
                   <li key={i} className="flex items-start gap-3">
@@ -357,7 +357,7 @@ export default function ServiceIntro() {
           </div>
 
           <p className="text-center text-sm text-gray-500 mt-8">
-            프리미엄 월정액은 결제대행사(토스페이먼츠)를 통한 신용·체크카드 정기결제로 냅니다. 해지·환불 기준은{' '}
+            프리미엄 월정액은 결제 화면에 표시된 결제대행사를 통한 신용·체크카드 정기결제로 냅니다. 해지·환불 기준은{' '}
             <AppLink to="/refund-policy" className="text-purple-400 hover:text-purple-300 underline underline-offset-2">환불·취소 정책</AppLink>
             을 따릅니다.
           </p>
@@ -371,8 +371,8 @@ export default function ServiceIntro() {
         <div className="container">
           <div className="section-header">
             <div className="section-label">신뢰와 안전</div>
-            <h2>법적·보안적 기준을 완벽하게 준수합니다</h2>
-            <p>의료 정보를 다루는 만큼, 가장 엄격한 기준으로 사용자의 데이터를 보호합니다.</p>
+            <h2>법과 보안 기준을 지키기 위해 이렇게 합니다</h2>
+            <p>건강정보를 다루는 만큼 암호화와 별도 동의로 이용자의 데이터를 보호합니다.</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -419,7 +419,7 @@ export default function ServiceIntro() {
               지금, 당신에게 맞는 돌봄을 시작하세요
             </h2>
             <p className="text-gray-400 text-lg mb-10">
-              첫 상담은 무료입니다. AI CareLink가 제안하는 새로운 돌봄 경험을 확인해보세요.
+              시설 찾기와 간병인 연결은 무료입니다. 금액과 지급은 보호자와 간병인이 직접 정합니다.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <AppLink to={APP_PATHS.login} className="btn btn-primary btn-lg">
