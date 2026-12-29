@@ -4,6 +4,16 @@ import { motion } from 'framer-motion';
 import { Shield, ChevronRight, AlertCircle } from 'lucide-react';
 import Link from 'next/link';
 
+// 수탁자 실명 — 2026-12-29 회사 확인값. 현행 화면(/privacy)에만 넣고 보존본은 원문 그대로 둔다.
+// 앱 본문(AiCarelink backend/legal/privacy_policy_v1.1.txt 제6조)과 같은 문구를 유지한다.
+const PROCESSORS = [
+  ['[클라우드 서비스 제공자]', '주식회사 가비아'],
+  ['[본인인증 서비스 제공자]\n위탁업무: 본인인증\n', '카카오, 네이버, 구글, 이동통신사(SK텔레콤, KT, LG유플러스 휴대폰 본인확인)\n위탁업무: 본인인증 (서비스에 적용된 인증 수단 중 이용자가 선택한 곳에 한함)\n'],
+  ['[PG사]\n위탁업무: 결제 처리\n', '토스페이먼츠 주식회사, 나이스페이먼츠 주식회사\n위탁업무: 결제 처리 (서비스에 적용된 결제대행사 중 결제 화면에 표시된 곳에 한함)\n'],
+  ['위탁받는 자: [SMS/알림톡 서비스 제공자]\n위탁업무: 문자 및 알림 발송\n보유 기간: 발송 완료 후 즉시 파기', '※ 문자 및 알림은 회사가 자체 개발한 솔루션으로 직접 발송하며, 외부 업체에 위탁하지 않습니다.'],
+];
+const withProcessors = (text) => PROCESSORS.reduce((s, [from, to]) => s.replace(from, to), text);
+
 export default function PrivacyV1Page({ current = false, notice = null } = {}) {
   // current=true: /privacy 게이트에서 현행 본문으로 렌더(자리표시자가 남은 v1.1 개정안 대신). false: 보존본(/privacy/history/v1.0)
   const sections = [
@@ -349,7 +359,7 @@ export default function PrivacyV1Page({ current = false, notice = null } = {}) {
               >
                 <h2 className="text-xl font-bold mb-4 text-blue-400">{section.title}</h2>
                 <div className="text-gray-300 text-sm leading-relaxed whitespace-pre-line">
-                  {section.content}
+                  {current ? withProcessors(section.content) : section.content}
                 </div>
               </motion.section>
             ))}
